@@ -74,17 +74,18 @@ def tree_markdown(node):
     return "\n".join(lines) + "\n"
 
 
-def latest_block():
+def latest_block(root_node):
     """生成首页“最新文章”列表：全站文章按文件修改时间倒序，取前 10 篇。"""
     if not all_articles:
         return "- 暂无文章，敬请期待。"
+    titles = {c["name"]: c["title"] for c in root_node["children"] if c["type"] == "folder"}
     items = sorted(all_articles, key=lambda a: a["mtime"], reverse=True)[:10]
     lines = []
     for a in items:
         date = datetime.datetime.fromtimestamp(a["mtime"]).strftime("%Y-%m-%d")
         lines.append(
             '- <img class="tree-icon" src="/icons/article.svg" alt=""> [%s](%s) · %s · %s'
-            % (a["title"], a["route"], a["section"], date)
+            % (a["title"], a["route"], titles.get(a["section_key"], "首页"), date)
         )
     return "\n".join(lines)
 
@@ -147,7 +148,7 @@ def scan(dirpath, rel, section=None):
                     "title": title,
                     "route": route,
                     "mtime": os.path.getmtime(full),
-                    "section": section or node["title"],
+                    "section_key": rel.split("/")[1] if rel != "posts" else None,
                 }
             )
             search_index.append(
@@ -168,7 +169,7 @@ def scan(dirpath, rel, section=None):
         readme = GEN_NOTE + index_text
         # 首页占位符：填入按文件修改时间排序的最新 10 篇文章
         if is_root and "<!-- 最新文章 -->" in readme:
-            readme = readme.replace("<!-- 最新文章 -->", latest_block())
+            readme = readme.replace("<!-- 最新文章 -->", latest_block(node))
     else:
         readme = GEN_NOTE + tree_markdown(node)
     with open(os.path.join(dirpath, "README.md"), "w", encoding="utf-8") as fh:
