@@ -1,0 +1,46 @@
+{
+  "tree": {
+    "type": "folder",
+    "name": "posts",
+    "path": "posts",
+    "route": "/",
+    "hasIndex": true,
+    "title": "文档目录",
+    "children": [
+      {
+        "type": "folder",
+        "name": "指南",
+        "path": "posts/指南",
+        "route": "/posts/指南/",
+        "hasIndex": true,
+        "title": "指南",
+        "children": [
+          {
+            "type": "article",
+            "name": "如何添加文章",
+            "path": "posts/指南/如何添加文章.md",
+            "route": "/posts/指南/如何添加文章",
+            "title": "如何添加文章"
+          }
+        ]
+      },
+      {
+        "type": "folder",
+        "name": "随笔",
+        "path": "posts/随笔",
+        "route": "/posts/随笔/",
+        "hasIndex": false,
+        "title": "随笔",
+        "children": [
+          {
+            "type": "article",
+            "name": "第一篇随笔",
+            "path": "posts/随笔/第一篇随笔.md",
+            "route": "/posts/随笔/第一篇随笔",
+            "title": "第一篇随笔"
+          }
+        ]
+      }
+    ]
+  }
+}
