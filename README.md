@@ -8,7 +8,7 @@
 
 ## 最新文章
 
-- 暂无文章，敬请期待。
+- <img class="tree-icon" src="/icons/article.svg" alt=""> [泡妞秘籍4.0](/posts/02-X精选/泡妞秘籍4.0) · X 精选 · 2026-12-10
 
 ## 找到组织
 
