@@ -60,31 +60,10 @@
   .page-content p { color: var(--color-text-primary); }
 
   /* UI 文字：Poppins + 思源黑体 */
-  .site-title, .header-nav, .SidebarItem, .ItemTitle span,
-  .PageToc, .DocuteSelect, button, input {
+  .site-title, .header-nav, .DocuteSelect, button, input {
     font-family: var(--font-heading-cn);
   }
   .site-title { font-weight: 500; letter-spacing: 0.02em; }
-
-  /* 侧边栏图标（Tabler Icons，本地 SVG）：文件夹用 folder，文章用 article，首页用 home，进入的文件夹用 folder-open */
-  /* 分组标题一行排开：展开箭头 / 文件夹图标 / 标题文字，互不重叠 */
-  .ItemTitle { display: flex; align-items: center; gap: 8px; }
-  .ItemTitle .arrow { display: inline-flex; flex: none; color: var(--color-accent-orange); }
-  .ItemTitle span:not(.arrow) {
-    background: url('/icons/folder.svg') no-repeat 0 center / 16px 16px;
-    padding-left: 24px;
-    display: inline-block;
-    min-height: 16px;
-  }
-  .ItemChildLink {
-    background-image: url('/icons/article.svg');
-    background-repeat: no-repeat;
-    background-size: 16px 16px;
-    background-position: 0 center;
-    padding-left: 24px;
-  }
-  .ItemChildLink.nav-folder { background-image: url('/icons/folder-open.svg'); }
-  .ItemChildLink.nav-root { background-image: url('/icons/home.svg'); }
 
   /* 文件树页里的图标 */
   .page-content img.tree-icon {
@@ -95,8 +74,8 @@
     margin-right: 8px;
   }
 
-  /* 侧边栏搜索 */
-  .site-search { padding: 0 20px 18px; font-family: var(--font-heading-cn); }
+  /* ===== 侧边栏搜索 ===== */
+  .site-search { padding: 0 20px 14px; font-family: var(--font-heading-cn); }
   .site-search-box {
     display: flex;
     align-items: center;
@@ -121,7 +100,23 @@
     color: var(--color-text-primary);
   }
   .site-search-box input::placeholder { color: var(--color-text-muted); }
-  .site-search-results { margin-top: 8px; }
+  /* 搜索结果：定高滚动框，内容再多也只在这个框里上下滚，不撑长侧边栏 */
+  .site-search-results {
+    margin-top: 8px;
+    max-height: 46vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-border-default) transparent;
+  }
+  .site-search-results::-webkit-scrollbar { width: 6px; }
+  .site-search-results::-webkit-scrollbar-thumb {
+    background: var(--color-border-default);
+    border-radius: 3px;
+  }
+  .site-search-results::-webkit-scrollbar-thumb:hover { background: var(--color-accent-orange); }
+  .site-search-results:empty { margin-top: 0; }
   .site-search-result {
     display: block;
     padding: 8px 10px;
@@ -149,6 +144,53 @@
     padding: 6px 10px;
   }
 
+  /* ===== 侧边栏目录树（单根，逐级展开） ===== */
+  .site-tree { padding: 2px 12px 0; font-family: var(--font-heading-cn); }
+  .site-tree ul { list-style: none; margin: 0; padding: 0; }
+  .tree-children {
+    margin-left: 11px;
+    border-left: 1px solid var(--color-border-subtle);
+    padding-left: 8px;
+  }
+  .tree-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 6px;
+    border-radius: 8px;
+  }
+  .tree-row:hover { background: var(--color-bg-raised); }
+  .tree-toggle {
+    width: 18px;
+    height: 18px;
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+  }
+  .tree-toggle img {
+    width: 12px;
+    height: 12px;
+    transition: transform 250ms var(--ease-default);
+  }
+  .tree-toggle.open img { transform: rotate(90deg); }
+  .tree-spacer { width: 18px; flex: none; }
+  .tree-icon-img { width: 16px; height: 16px; flex: none; }
+  .tree-label {
+    flex: 1;
+    min-width: 0;
+    color: var(--color-text-secondary);
+    text-decoration: none;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .tree-label:hover { color: var(--color-text-primary); }
+  .tree-label.active { color: var(--color-text-primary); font-weight: 600; }
+
   /* 引用块：暖色面板 + 橙色左边框 */
   .page-content blockquote {
     background: var(--color-bg-raised);
@@ -174,6 +216,7 @@
   .page-content { animation: fadeUp var(--duration-slow) var(--ease-default); }
   @media (prefers-reduced-motion: reduce) {
     .page-content { animation: none; }
+    .tree-toggle img { transition: none; }
   }
 </style>
 </head>
@@ -181,51 +224,20 @@
 <div id="docute"></div>
 <script src="https://unpkg.com/docute@4/dist/docute.js"></script>
 <script>
-  // 目录与搜索索引由 build_index.py 生成（posts.json / search.json），本文件不再手写文章列表。
-  var routeTypes = {};   // route -> 'root' | 'folder' | 'article'
+  // 目录树与搜索索引由 build_index.py 生成（posts.json / search.json），本文件不再手写文章列表。
+  // 侧边栏不用 Docute 的分组（只支持两级），改用自绘目录树注入 .Sidebar：单根、逐级展开。
+  var folderNodes = {};  // route -> {ul, btn, label}
+  var routeLabels = {};  // route -> <a>
   var searchIndex = null;
   var searchLoading = null;
 
-  function buildSidebar(tree) {
-    var groups = [];
-    function folderGroup(folder, groupTitle) {
-      var children = [];
-      children.push({
-        title: folder.route === '/' ? '站点首页' : '目录首页',
-        link: folder.route,
-        __type: folder.route === '/' ? 'root' : 'folder'
-      });
-      folder.children.forEach(function (child) {
-        children.push({
-          title: child.title,
-          link: child.route,
-          __type: child.type === 'folder' ? 'folder' : 'article'
-        });
-      });
-      groups.push({ title: groupTitle, children: children });
-      folder.children.forEach(function (child) {
-        if (child.type === 'folder') {
-          folderGroup(child, child.path.replace(/^posts\//, '').split('/').join(' / '));
-        }
-      });
-    }
-    folderGroup(tree, tree.title);
-    // 记录每个路由的类型，并剥掉辅助字段
-    groups.forEach(function (g) {
-      g.children.forEach(function (c) {
-        routeTypes[c.link] = c.__type;
-        delete c.__type;
-      });
-    });
-    return groups;
-  }
-
   function escapeHtml(s) {
-    return s.replace(/[&<>"']/g, function (ch) {
+    return String(s).replace(/[&<>"']/g, function (ch) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
     });
   }
 
+  /* ---------- 搜索 ---------- */
   function loadSearchIndex() {
     if (searchIndex) return Promise.resolve(searchIndex);
     if (!searchLoading) {
@@ -237,8 +249,7 @@
     return searchLoading;
   }
 
-  function injectSearch(sidebar) {
-    if (sidebar.querySelector('.site-search')) return;
+  function buildSearchBox() {
     var wrap = document.createElement('div');
     wrap.className = 'site-search';
     wrap.innerHTML =
@@ -247,7 +258,6 @@
       '<input type="text" placeholder="搜索文章…" aria-label="搜索文章">' +
       '</div>' +
       '<div class="site-search-results"></div>';
-    sidebar.insertBefore(wrap, sidebar.firstChild);
     var input = wrap.querySelector('input');
     var results = wrap.querySelector('.site-search-results');
     loadSearchIndex();
@@ -257,14 +267,12 @@
       loadSearchIndex().then(function (index) {
         var hits = [];
         index.forEach(function (item) {
-          var t = item.title.toLowerCase();
-          var body = item.text.toLowerCase();
-          var pos = body.indexOf(q);
-          if (t.indexOf(q) !== -1 || pos !== -1) {
+          var pos = item.text.toLowerCase().indexOf(q);
+          if (item.title.toLowerCase().indexOf(q) !== -1 || pos !== -1) {
             hits.push({ item: item, pos: pos });
           }
         });
-        hits = hits.slice(0, 8);
+        hits = hits.slice(0, 30);
         if (!hits.length) {
           results.innerHTML = '<div class="site-search-empty">没有找到相关文章</div>';
           return;
@@ -282,6 +290,7 @@
             '<span class="r-title">' + escapeHtml(h.item.title) + '</span>' +
             '<span class="r-snippet">' + escapeHtml(snippet) + '</span></a>';
         }).join('');
+        results.scrollTop = 0;
         Array.prototype.forEach.call(results.querySelectorAll('a'), function (a) {
           a.addEventListener('click', function () {
             input.value = '';
@@ -290,39 +299,107 @@
         });
       });
     });
+    return wrap;
   }
 
-  // 分组默认折叠：侧边栏首次渲染后，逐个点一遍分组标题收起（只执行一次，不干涉之后的手动展开）
-  var collapseApplied = false;
-  function applyDefaultCollapse() {
-    if (collapseApplied) return;
-    var titles = document.querySelectorAll('.Sidebar .ItemTitle');
-    if (!titles.length) return;
-    collapseApplied = true;
-    Array.prototype.forEach.call(titles, function (t) { t.click(); });
+  /* ---------- 目录树 ---------- */
+  function setOpen(route, open) {
+    var n = folderNodes[route];
+    if (!n) return;
+    n.ul.hidden = !open;
+    n.btn.classList.toggle('open', open);
   }
 
-  function decorateSidebar() {
-    var sidebar = document.querySelector('.Sidebar');
-    if (sidebar) injectSearch(sidebar);
-    applyDefaultCollapse();
-    Array.prototype.forEach.call(document.querySelectorAll('.ItemChildLink'), function (a) {
-      var href = a.getAttribute('href') || '';
-      var route = href.charAt(0) === '#' ? href.slice(1) : href;
-      try { route = decodeURIComponent(route); } catch (e) {}
-      var type = routeTypes[route];
-      if (type === 'folder') a.classList.add('nav-folder');
-      else if (type === 'root') a.classList.add('nav-root');
+  function makeNode(node) {
+    var li = document.createElement('li');
+    var row = document.createElement('div');
+    row.className = 'tree-row';
+    var isFolder = node.type === 'folder';
+    var hasChildren = isFolder && node.children && node.children.length;
+
+    if (hasChildren) {
+      var btn = document.createElement('button');
+      btn.className = 'tree-toggle';
+      btn.setAttribute('aria-label', '展开或收起');
+      btn.innerHTML = '<img src="/icons/chevron-right.svg" alt="">';
+      btn.addEventListener('click', function () {
+        var rec = folderNodes[node.route];
+        if (rec) setOpen(node.route, rec.ul.hidden);
+      });
+      row.appendChild(btn);
+    } else {
+      var spacer = document.createElement('span');
+      spacer.className = 'tree-spacer';
+      row.appendChild(spacer);
+    }
+
+    var icon = document.createElement('img');
+    icon.className = 'tree-icon-img';
+    icon.src = isFolder ? '/icons/folder.svg' : '/icons/article.svg';
+    icon.alt = '';
+    row.appendChild(icon);
+
+    var a = document.createElement('a');
+    a.className = 'tree-label';
+    a.href = '#' + node.route;
+    a.textContent = node.title;
+    if (isFolder) {
+      a.addEventListener('click', function () { setOpen(node.route, true); });
+    }
+    row.appendChild(a);
+    routeLabels[node.route] = a;
+    li.appendChild(row);
+
+    if (isFolder) {
+      var ul = document.createElement('ul');
+      ul.className = 'tree-children';
+      ul.hidden = true;
+      (node.children || []).forEach(function (child) {
+        ul.appendChild(makeNode(child));
+      });
+      li.appendChild(ul);
+      if (hasChildren) folderNodes[node.route] = { ul: ul, btn: btn, label: a };
+    }
+    return li;
+  }
+
+  function buildTree(tree) {
+    var wrap = document.createElement('div');
+    wrap.className = 'site-tree';
+    var rootUl = document.createElement('ul');
+    rootUl.appendChild(makeNode(tree));
+    wrap.appendChild(rootUl);
+    return wrap;
+  }
+
+  function currentRoute() {
+    var route = location.hash.replace(/^#/, '') || '/';
+    try { route = decodeURIComponent(route); } catch (e) {}
+    return route;
+  }
+
+  function syncActive() {
+    var route = currentRoute();
+    Array.prototype.forEach.call(document.querySelectorAll('.tree-label.active'), function (a) {
+      a.classList.remove('active');
     });
+    // 展开当前页面的所有上级文件夹，让当前项可见；停在首页时不展开根，保持只显示大目录
+    Object.keys(folderNodes).forEach(function (r) {
+      var open = (r === '/') ? (route !== '/') : (route === r || route.indexOf(r) === 0);
+      if (open) setOpen(r, true);
+    });
+    var label = routeLabels[route];
+    if (label) label.classList.add('active');
   }
 
+  /* ---------- 启动 ---------- */
   fetch('/posts.json')
     .then(function (r) { return r.json(); })
     .then(function (data) {
       new Docute({
         target: '#docute',
         title: '文档',
-        sidebar: buildSidebar(data.tree),
+        sidebar: [],
         cssVariables: {
           accentColor: '#D97757',
           pageBackground: '#ECE9E0',
@@ -362,9 +439,23 @@
           searchResultHoverBackground: '#F5F3EC'
         }
       });
-      decorateSidebar();
-      var observer = new MutationObserver(function () { decorateSidebar(); });
-      observer.observe(document.body, { childList: true, subtree: true });
+
+      var tree = buildTree(data.tree);
+      var searchBox = buildSearchBox();
+      var tries = 0;
+      var timer = setInterval(function () {
+        var sidebar = document.querySelector('.Sidebar');
+        tries++;
+        if (sidebar) {
+          sidebar.insertBefore(searchBox, sidebar.firstChild);
+          sidebar.insertBefore(tree, searchBox.nextSibling);
+          syncActive();
+          clearInterval(timer);
+        } else if (tries > 60) {
+          clearInterval(timer);
+        }
+      }, 100);
+      window.addEventListener('hashchange', syncActive);
     })
     .catch(function (err) {
       document.getElementById('docute').innerHTML =
