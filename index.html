@@ -66,6 +66,86 @@
   }
   .site-title { font-weight: 500; letter-spacing: 0.02em; }
 
+  /* 侧边栏图标（Tabler Icons，本地 SVG）：文件夹用 folder，文章用 article，首页用 home，进入的文件夹用 folder-open */
+  .ItemTitle span {
+    background: url('/icons/folder.svg') no-repeat 0 center / 16px 16px;
+    padding-left: 24px;
+    display: inline-block;
+    min-height: 16px;
+  }
+  .ItemChildLink {
+    background-image: url('/icons/article.svg');
+    background-repeat: no-repeat;
+    background-size: 16px 16px;
+    background-position: 0 center;
+    padding-left: 24px;
+  }
+  .ItemChildLink.nav-folder { background-image: url('/icons/folder-open.svg'); }
+  .ItemChildLink.nav-root { background-image: url('/icons/home.svg'); }
+
+  /* 文件树页里的图标 */
+  .page-content img.tree-icon {
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    vertical-align: -4px;
+    margin-right: 8px;
+  }
+
+  /* 侧边栏搜索 */
+  .site-search { padding: 0 20px 18px; font-family: var(--font-heading-cn); }
+  .site-search-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--color-bg-overlay);
+    border: 1px solid var(--color-border-default);
+    border-radius: 8px;
+    padding: 8px 10px;
+  }
+  .site-search-box:focus-within {
+    border-color: var(--color-accent-orange);
+    box-shadow: 0 0 0 3px rgba(217, 119, 87, 0.35);
+  }
+  .site-search-icon { width: 16px; height: 16px; flex: none; }
+  .site-search-box input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    background: transparent;
+    outline: none;
+    font-size: 14px;
+    color: var(--color-text-primary);
+  }
+  .site-search-box input::placeholder { color: var(--color-text-muted); }
+  .site-search-results { margin-top: 8px; }
+  .site-search-result {
+    display: block;
+    padding: 8px 10px;
+    border-radius: 8px;
+    text-decoration: none;
+  }
+  .site-search-result:hover { background: var(--color-bg-raised); }
+  .site-search-result .r-title {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--color-text-primary);
+    line-height: 1.4;
+  }
+  .site-search-result .r-snippet {
+    display: block;
+    font-size: 12px;
+    color: var(--color-text-secondary);
+    line-height: 1.6;
+    margin-top: 2px;
+  }
+  .site-search-empty {
+    font-size: 13px;
+    color: var(--color-text-muted);
+    padding: 6px 10px;
+  }
+
   /* 引用块：暖色面板 + 橙色左边框 */
   .page-content blockquote {
     background: var(--color-bg-raised);
@@ -98,56 +178,184 @@
 <div id="docute"></div>
 <script src="https://unpkg.com/docute@4/dist/docute.js"></script>
 <script>
-  new Docute({
-    target: '#docute',
-    title: '文档',
-    sidebar: [
-      {
-        title: '文档',
-        children: [
-          { title: '首页', link: '/' }
-        ]
-      }
-    ],
-    cssVariables: {
-      accentColor: '#D97757',
-      pageBackground: '#ECE9E0',
-      headerBackground: '#F5F3EC',
-      headerTextColor: '#141413',
-      textColor: '#141413',
-      linkColor: '#C96442',
-      sidebarBackground: '#F0EDE4',
-      sidebarLinkColor: '#6B6860',
-      sidebarLinkActiveColor: '#141413',
-      sidebarLinkArrowColor: '#D97757',
-      mainBackground: 'transparent',
-      borderColor: '#D8D5CC',
-      navLinkColor: '#141413',
-      navLinkBorderColor: '#D97757',
-      codeFont: "'JetBrains Mono', 'Fira Code', Consolas, Menlo, monospace",
-      codeBlockBackground: '#141413',
-      codeBlockTextColor: '#FAF9F5',
-      codeBlockShadowColor: 'transparent',
-      codeBlockShadowWidth: '0px',
-      highlightedLineBackground: 'rgba(217, 119, 87, 0.15)',
-      highlightedLineBorderColor: '#D97757',
-      inlineCodeColor: '#C96442',
-      inlineCodeBackground: 'rgba(217, 119, 87, 0.12)',
-      tipColor: '#5A89B8',
-      successColor: '#6B8F47',
-      warningColor: '#C9943A',
-      dangerColor: '#C0453A',
-      loaderPrimaryColor: '#D97757',
-      loaderSecondaryColor: '#E8E6DC',
-      tableHeaderBackground: '#F5F3EC',
-      tableHeaderColor: '#6B6860',
-      searchIconColor: '#B0AEA5',
-      searchFocusBorderColor: '#D97757',
-      searchFocusIconColor: '#D97757',
-      searchResultBackground: '#FDFCF8',
-      searchResultHoverBackground: '#F5F3EC'
+  // 目录与搜索索引由 build_index.py 生成（posts.json / search.json），本文件不再手写文章列表。
+  var routeTypes = {};   // route -> 'root' | 'folder' | 'article'
+  var searchIndex = null;
+  var searchLoading = null;
+
+  function buildSidebar(tree) {
+    var groups = [];
+    function folderGroup(folder, groupTitle) {
+      var children = [];
+      children.push({
+        title: folder.title,
+        link: folder.route,
+        __type: folder.route === '/' ? 'root' : 'folder'
+      });
+      folder.children.forEach(function (child) {
+        children.push({
+          title: child.title,
+          link: child.route,
+          __type: child.type === 'folder' ? 'folder' : 'article'
+        });
+      });
+      groups.push({ title: groupTitle, children: children });
+      folder.children.forEach(function (child) {
+        if (child.type === 'folder') {
+          folderGroup(child, child.path.replace(/^posts\//, '').split('/').join(' / '));
+        }
+      });
     }
-  })
+    folderGroup(tree, tree.title);
+    // 记录每个路由的类型，并剥掉辅助字段
+    groups.forEach(function (g) {
+      g.children.forEach(function (c) {
+        routeTypes[c.link] = c.__type;
+        delete c.__type;
+      });
+    });
+    return groups;
+  }
+
+  function escapeHtml(s) {
+    return s.replace(/[&<>"']/g, function (ch) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+    });
+  }
+
+  function loadSearchIndex() {
+    if (searchIndex) return Promise.resolve(searchIndex);
+    if (!searchLoading) {
+      searchLoading = fetch('/search.json')
+        .then(function (r) { return r.json(); })
+        .then(function (data) { searchIndex = data; return data; })
+        .catch(function () { searchIndex = []; return searchIndex; });
+    }
+    return searchLoading;
+  }
+
+  function injectSearch(sidebar) {
+    if (sidebar.querySelector('.site-search')) return;
+    var wrap = document.createElement('div');
+    wrap.className = 'site-search';
+    wrap.innerHTML =
+      '<div class="site-search-box">' +
+      '<img class="site-search-icon" src="/icons/search.svg" alt="">' +
+      '<input type="text" placeholder="搜索文章…" aria-label="搜索文章">' +
+      '</div>' +
+      '<div class="site-search-results"></div>';
+    sidebar.insertBefore(wrap, sidebar.firstChild);
+    var input = wrap.querySelector('input');
+    var results = wrap.querySelector('.site-search-results');
+    loadSearchIndex();
+    input.addEventListener('input', function () {
+      var q = input.value.trim().toLowerCase();
+      if (!q) { results.innerHTML = ''; return; }
+      loadSearchIndex().then(function (index) {
+        var hits = [];
+        index.forEach(function (item) {
+          var t = item.title.toLowerCase();
+          var body = item.text.toLowerCase();
+          var pos = body.indexOf(q);
+          if (t.indexOf(q) !== -1 || pos !== -1) {
+            hits.push({ item: item, pos: pos });
+          }
+        });
+        hits = hits.slice(0, 8);
+        if (!hits.length) {
+          results.innerHTML = '<div class="site-search-empty">没有找到相关文章</div>';
+          return;
+        }
+        results.innerHTML = hits.map(function (h) {
+          var snippet = '';
+          if (h.pos !== -1) {
+            var start = Math.max(0, h.pos - 30);
+            var end = Math.min(h.item.text.length, h.pos + q.length + 50);
+            snippet = (start > 0 ? '…' : '') + h.item.text.slice(start, end) + (end < h.item.text.length ? '…' : '');
+          } else {
+            snippet = h.item.text.slice(0, 80);
+          }
+          return '<a class="site-search-result" href="#' + h.item.route + '">' +
+            '<span class="r-title">' + escapeHtml(h.item.title) + '</span>' +
+            '<span class="r-snippet">' + escapeHtml(snippet) + '</span></a>';
+        }).join('');
+        Array.prototype.forEach.call(results.querySelectorAll('a'), function (a) {
+          a.addEventListener('click', function () {
+            input.value = '';
+            results.innerHTML = '';
+          });
+        });
+      });
+    });
+  }
+
+  function decorateSidebar() {
+    var sidebar = document.querySelector('.Sidebar');
+    if (sidebar) injectSearch(sidebar);
+    Array.prototype.forEach.call(document.querySelectorAll('.ItemChildLink'), function (a) {
+      var href = a.getAttribute('href') || '';
+      var route = href.charAt(0) === '#' ? href.slice(1) : href;
+      try { route = decodeURIComponent(route); } catch (e) {}
+      var type = routeTypes[route];
+      if (type === 'folder') a.classList.add('nav-folder');
+      else if (type === 'root') a.classList.add('nav-root');
+    });
+  }
+
+  fetch('/posts.json')
+    .then(function (r) { return r.json(); })
+    .then(function (data) {
+      new Docute({
+        target: '#docute',
+        title: '文档',
+        sidebar: buildSidebar(data.tree),
+        cssVariables: {
+          accentColor: '#D97757',
+          pageBackground: '#ECE9E0',
+          headerBackground: '#F5F3EC',
+          headerTextColor: '#141413',
+          textColor: '#141413',
+          linkColor: '#C96442',
+          sidebarBackground: '#F0EDE4',
+          sidebarLinkColor: '#6B6860',
+          sidebarLinkActiveColor: '#141413',
+          sidebarLinkArrowColor: '#D97757',
+          mainBackground: 'transparent',
+          borderColor: '#D8D5CC',
+          navLinkColor: '#141413',
+          navLinkBorderColor: '#D97757',
+          codeFont: "'JetBrains Mono', 'Fira Code', Consolas, Menlo, monospace",
+          codeBlockBackground: '#141413',
+          codeBlockTextColor: '#FAF9F5',
+          codeBlockShadowColor: 'transparent',
+          codeBlockShadowWidth: '0px',
+          highlightedLineBackground: 'rgba(217, 119, 87, 0.15)',
+          highlightedLineBorderColor: '#D97757',
+          inlineCodeColor: '#C96442',
+          inlineCodeBackground: 'rgba(217, 119, 87, 0.12)',
+          tipColor: '#5A89B8',
+          successColor: '#6B8F47',
+          warningColor: '#C9943A',
+          dangerColor: '#C0453A',
+          loaderPrimaryColor: '#D97757',
+          loaderSecondaryColor: '#E8E6DC',
+          tableHeaderBackground: '#F5F3EC',
+          tableHeaderColor: '#6B6860',
+          searchIconColor: '#B0AEA5',
+          searchFocusBorderColor: '#D97757',
+          searchFocusIconColor: '#D97757',
+          searchResultBackground: '#FDFCF8',
+          searchResultHoverBackground: '#F5F3EC'
+        }
+      });
+      decorateSidebar();
+      var observer = new MutationObserver(function () { decorateSidebar(); });
+      observer.observe(document.body, { childList: true, subtree: true });
+    })
+    .catch(function (err) {
+      document.getElementById('docute').innerHTML =
+        '<p style="padding:2rem;font-family:sans-serif">目录加载失败，请先运行 build_index.py 生成 posts.json。' + escapeHtml(String(err)) + '</p>';
+    });
 </script>
 </body>
 </html>
