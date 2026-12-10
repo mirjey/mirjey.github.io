@@ -4,14 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <title>文档</title>
-<!-- 中文字体（按 anthropic-style-cn 的 typography-cn 规范，CDN 引入） -->
-<link rel="preconnect" href="https://cdn.jsdelivr.net">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css">
-<!-- Latin 品牌字体 Poppins + Lora，UI 字体 Noto Sans SC，代码字体 JetBrains Mono -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Poppins:wght@300;400;500;600&family=Noto+Sans+SC:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="https://unpkg.com/docute@4/dist/docute.css">
+<!-- 全部资源本地化：字体、Docute 的 CSS/JS 均自托管于 /assets/，不依赖任何 CDN -->
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/assets/docute.css">
 <style>
   /* Anthropic 风格 Token（取自 anthropic-style-cn 的 assets/base.css） */
   :root {
@@ -222,7 +217,7 @@
 </head>
 <body>
 <div id="docute"></div>
-<script src="https://unpkg.com/docute@4/dist/docute.js"></script>
+<script src="/assets/docute.js"></script>
 <script>
   // 目录树与搜索索引由 build_index.py 生成（posts.json / search.json），本文件不再手写文章列表。
   // 侧边栏不用 Docute 的分组（只支持两级），改用自绘目录树注入 .Sidebar：单根、逐级展开。
