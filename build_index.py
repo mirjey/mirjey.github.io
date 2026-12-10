@@ -56,8 +56,6 @@ def parent_route(rel):
 
 def tree_markdown(node):
     lines = ["# " + node["title"], ""]
-    lines.append("本目录暂无 INDEX.MD，以下为自动生成的文件树。")
-    lines.append("")
     for child in node["children"]:
         if child["type"] == "folder":
             lines.append(
