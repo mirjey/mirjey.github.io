@@ -19,6 +19,17 @@ import json
 import os
 import re
 import sys
+from urllib.parse import quote
+
+
+def md_link(title, route):
+    """生成 Markdown 行内链接：地址先做 URL 编码再用普通 (url) 写法。
+
+    原因：Docute 内置的是 marked 0.7，它解析不了地址含空格的 [text](<url>) 写法
+    （哪怕用 <> 包裹），会把整段语法原样显示出来；编过码的地址不含空格，
+    marked 0.7 能正常渲染成链接，浏览器/路由也会自动解码回原文。
+    """
+    return "[%s](%s)" % (title, quote(route, safe="/"))
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 POSTS_DIR = os.path.join(ROOT, "posts")
@@ -62,14 +73,14 @@ def tree_markdown(node):
     for child in node["children"]:
         if child["type"] == "folder":
             lines.append(
-                '- <img class="tree-icon" src="/icons/folder.svg" alt=""> [%s](<%s>)'
-                % (child["title"], child["route"])
+                '- <img class="tree-icon" src="/icons/folder.svg" alt=""> %s'
+                % md_link(child["title"], child["route"])
             )
     if node["path"] != "posts":
         lines.append("")
         lines.append(
-            '- <img class="tree-icon" src="/icons/folder-open.svg" alt=""> [返回上级目录](<%s>)'
-            % parent_route(node["path"])
+            '- <img class="tree-icon" src="/icons/folder-open.svg" alt=""> %s'
+            % md_link("返回上级目录", parent_route(node["path"]))
         )
     return "\n".join(lines) + "\n"
 
@@ -84,10 +95,8 @@ def latest_block(root_node):
     for a in items:
         date = datetime.datetime.fromtimestamp(a["mtime"]).strftime("%Y-%m-%d")
         lines.append(
-            # 链接目标用 <> 包裹：标题/文件名含空格时，普通 (url) 写法会被 Markdown
-            # 解析器当成普通文本原样显示，<> 写法才能正常渲染成可点击链接
-            '- <img class="tree-icon" src="/icons/article.svg" alt=""> [%s](<%s>) · %s · %s'
-            % (a["title"], a["route"], titles.get(a["section_key"], "首页"), date)
+            '- <img class="tree-icon" src="/icons/article.svg" alt=""> %s · %s · %s'
+            % (md_link(a["title"], a["route"]), titles.get(a["section_key"], "首页"), date)
         )
     return "\n".join(lines)
 
