@@ -32,7 +32,15 @@
         "route": "/posts/02-X精选/",
         "hasIndex": true,
         "title": "X 精选",
-        "children": []
+        "children": [
+          {
+            "type": "article",
+            "name": "泡妞秘籍4.0",
+            "path": "posts/02-X精选/泡妞秘籍4.0.md",
+            "route": "/posts/02-X精选/泡妞秘籍4.0",
+            "title": "泡妞秘籍4.0"
+          }
+        ]
       },
       {
         "type": "folder",
