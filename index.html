@@ -286,6 +286,21 @@
     font-family: var(--font-heading-cn);
   }
   .al-info { width: 100%; font-size: 13px; color: var(--color-text-muted); margin-bottom: 2px; }
+  /* 分页器移动端适配：按钮缩小、跳转控件独占一行，避免挤压溢出 */
+  @media (max-width: 768px) {
+    .al-head { font-size: 20px; }
+    .al-items a { font-size: 14px; padding: 10px 4px; }
+    .al-pager { gap: 5px; }
+    .al-pager button {
+      min-width: 30px; height: 32px;
+      padding: 0 8px; font-size: 13px; border-radius: 7px;
+    }
+    .al-pager .al-jump {
+      flex-basis: 100%;
+      margin-left: 0; margin-top: 6px;
+    }
+    .al-pager .al-jump input { width: 48px; height: 32px; font-size: 13px; }
+  }
 
   /* ===== 年龄确认弹窗（首次进入） ===== */
   .age-gate {
