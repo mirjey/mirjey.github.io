@@ -67,7 +67,10 @@
   .site-title { font-weight: 500; letter-spacing: 0.02em; }
 
   /* 侧边栏图标（Tabler Icons，本地 SVG）：文件夹用 folder，文章用 article，首页用 home，进入的文件夹用 folder-open */
-  .ItemTitle span {
+  /* 分组标题一行排开：展开箭头 / 文件夹图标 / 标题文字，互不重叠 */
+  .ItemTitle { display: flex; align-items: center; gap: 8px; }
+  .ItemTitle .arrow { display: inline-flex; flex: none; color: var(--color-accent-orange); }
+  .ItemTitle span:not(.arrow) {
     background: url('/icons/folder.svg') no-repeat 0 center / 16px 16px;
     padding-left: 24px;
     display: inline-block;
@@ -188,7 +191,7 @@
     function folderGroup(folder, groupTitle) {
       var children = [];
       children.push({
-        title: folder.title,
+        title: folder.route === '/' ? '站点首页' : '目录首页',
         link: folder.route,
         __type: folder.route === '/' ? 'root' : 'folder'
       });
@@ -289,9 +292,20 @@
     });
   }
 
+  // 分组默认折叠：侧边栏首次渲染后，逐个点一遍分组标题收起（只执行一次，不干涉之后的手动展开）
+  var collapseApplied = false;
+  function applyDefaultCollapse() {
+    if (collapseApplied) return;
+    var titles = document.querySelectorAll('.Sidebar .ItemTitle');
+    if (!titles.length) return;
+    collapseApplied = true;
+    Array.prototype.forEach.call(titles, function (t) { t.click(); });
+  }
+
   function decorateSidebar() {
     var sidebar = document.querySelector('.Sidebar');
     if (sidebar) injectSearch(sidebar);
+    applyDefaultCollapse();
     Array.prototype.forEach.call(document.querySelectorAll('.ItemChildLink'), function (a) {
       var href = a.getAttribute('href') || '';
       var route = href.charAt(0) === '#' ? href.slice(1) : href;
