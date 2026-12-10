@@ -14,6 +14,7 @@
 文章标题取正文第一个 `# ` 一级标题，没有则用文件名（文件夹则用 INDEX.MD 的标题或文件夹名）。
 只使用 Python 标准库。
 """
+import datetime
 import json
 import os
 import re
@@ -25,6 +26,7 @@ GEN_NOTE = "<!-- 此文件由 build_index.py 自动生成，请勿手动编辑 -
 MAX_TEXT = 20000
 
 search_index = []
+all_articles = []
 
 
 def first_heading(text):
@@ -72,7 +74,22 @@ def tree_markdown(node):
     return "\n".join(lines) + "\n"
 
 
-def scan(dirpath, rel):
+def latest_block():
+    """生成首页“最新文章”列表：全站文章按文件修改时间倒序，取前 10 篇。"""
+    if not all_articles:
+        return "- 暂无文章，敬请期待。"
+    items = sorted(all_articles, key=lambda a: a["mtime"], reverse=True)[:10]
+    lines = []
+    for a in items:
+        date = datetime.datetime.fromtimestamp(a["mtime"]).strftime("%Y-%m-%d")
+        lines.append(
+            '- <img class="tree-icon" src="/icons/article.svg" alt=""> [%s](%s) · %s · %s'
+            % (a["title"], a["route"], a["section"], date)
+        )
+    return "\n".join(lines)
+
+
+def scan(dirpath, rel, section=None):
     entries = sorted(os.listdir(dirpath))
     is_root = rel == "posts"
     node = {
@@ -101,7 +118,7 @@ def scan(dirpath, rel):
     for name in entries:
         full = os.path.join(dirpath, name)
         if os.path.isdir(full) and not name.startswith("."):
-            node["children"].append(scan(full, rel + "/" + name))
+            node["children"].append(scan(full, rel + "/" + name, node["title"] if is_root else section))
     # 再收文章
     for name in entries:
         full = os.path.join(dirpath, name)
@@ -125,6 +142,14 @@ def scan(dirpath, rel):
                     "title": title,
                 }
             )
+            all_articles.append(
+                {
+                    "title": title,
+                    "route": route,
+                    "mtime": os.path.getmtime(full),
+                    "section": section or node["title"],
+                }
+            )
             search_index.append(
                 {"title": title, "route": route, "text": strip_md(text)[:MAX_TEXT]}
             )
@@ -141,6 +166,9 @@ def scan(dirpath, rel):
     # 生成本文件夹的 README.md
     if index_text is not None:
         readme = GEN_NOTE + index_text
+        # 首页占位符：填入按文件修改时间排序的最新 10 篇文章
+        if is_root and "<!-- 最新文章 -->" in readme:
+            readme = readme.replace("<!-- 最新文章 -->", latest_block())
     else:
         readme = GEN_NOTE + tree_markdown(node)
     with open(os.path.join(dirpath, "README.md"), "w", encoding="utf-8") as fh:
