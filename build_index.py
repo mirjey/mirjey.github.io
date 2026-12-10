@@ -62,13 +62,13 @@ def tree_markdown(node):
     for child in node["children"]:
         if child["type"] == "folder":
             lines.append(
-                '- <img class="tree-icon" src="/icons/folder.svg" alt=""> [%s](%s)'
+                '- <img class="tree-icon" src="/icons/folder.svg" alt=""> [%s](<%s>)'
                 % (child["title"], child["route"])
             )
     if node["path"] != "posts":
         lines.append("")
         lines.append(
-            '- <img class="tree-icon" src="/icons/folder-open.svg" alt=""> [返回上级目录](%s)'
+            '- <img class="tree-icon" src="/icons/folder-open.svg" alt=""> [返回上级目录](<%s>)'
             % parent_route(node["path"])
         )
     return "\n".join(lines) + "\n"
@@ -84,7 +84,9 @@ def latest_block(root_node):
     for a in items:
         date = datetime.datetime.fromtimestamp(a["mtime"]).strftime("%Y-%m-%d")
         lines.append(
-            '- <img class="tree-icon" src="/icons/article.svg" alt=""> [%s](%s) · %s · %s'
+            # 链接目标用 <> 包裹：标题/文件名含空格时，普通 (url) 写法会被 Markdown
+            # 解析器当成普通文本原样显示，<> 写法才能正常渲染成可点击链接
+            '- <img class="tree-icon" src="/icons/article.svg" alt=""> [%s](<%s>) · %s · %s'
             % (a["title"], a["route"], titles.get(a["section_key"], "首页"), date)
         )
     return "\n".join(lines)
