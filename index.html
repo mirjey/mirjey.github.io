@@ -208,6 +208,85 @@
   .tree-label:hover { color: var(--color-text-primary); }
   .tree-label.active { color: var(--color-text-primary); font-weight: 600; }
 
+  /* ===== 侧边栏底部联系方式 ===== */
+  .site-contacts {
+    margin: 18px 12px 0;
+    padding: 14px 6px 0;
+    border-top: 1px solid var(--color-border-subtle);
+    font-family: var(--font-heading-cn);
+  }
+  .site-contacts-title {
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    color: var(--color-text-muted);
+    padding: 0 6px 8px;
+  }
+  .contact-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px;
+    border-radius: 8px;
+    color: var(--color-text-secondary);
+    text-decoration: none;
+    font-size: 14px;
+  }
+  .contact-row:hover { background: var(--color-bg-raised); color: var(--color-text-primary); }
+  .contact-row img { width: 16px; height: 16px; flex: none; }
+
+  /* ===== 文件夹页文章列表与分页 ===== */
+  .article-list { margin-top: 36px; font-family: var(--font-heading-cn); }
+  .al-head {
+    font-family: var(--font-display-cn);
+    font-size: 22px;
+    color: var(--color-text-primary);
+    border-bottom: 1px solid var(--color-border-default);
+    padding-bottom: 8px;
+    margin-bottom: 6px;
+  }
+  .al-count { font-size: 13px; color: var(--color-text-muted); margin-left: 8px; font-family: var(--font-heading-cn); }
+  .al-items { list-style: none; margin: 0; padding: 0; }
+  .al-items li { border-bottom: 1px solid var(--color-border-subtle); }
+  .al-items a {
+    display: flex; align-items: center; gap: 10px;
+    padding: 11px 6px;
+    color: var(--color-text-primary);
+    text-decoration: none; font-size: 15px;
+    border-radius: 6px;
+  }
+  .al-items a:hover { background: var(--color-bg-raised); color: var(--color-accent-warm); }
+  .al-items img { width: 16px; height: 16px; flex: none; }
+  .al-pager {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+    margin-top: 18px; font-size: 14px;
+  }
+  .al-pager button {
+    min-width: 34px; height: 34px;
+    padding: 0 10px;
+    border: 1px solid var(--color-border-default);
+    background: var(--color-bg-overlay);
+    color: var(--color-text-secondary);
+    border-radius: 8px; cursor: pointer;
+    font-family: var(--font-heading-cn); font-size: 14px;
+  }
+  .al-pager button:hover:not(:disabled) { border-color: var(--color-accent-orange); color: var(--color-text-primary); }
+  .al-pager button.current {
+    background: var(--color-accent-orange);
+    border-color: var(--color-accent-orange);
+    color: #FAF9F5; font-weight: 600;
+  }
+  .al-pager button:disabled { opacity: 0.4; cursor: default; }
+  .al-pager .al-ellipsis { padding: 0 2px; color: var(--color-text-muted); }
+  .al-pager .al-jump { display: inline-flex; align-items: center; gap: 6px; margin-left: 10px; color: var(--color-text-secondary); }
+  .al-pager .al-jump input {
+    width: 52px; height: 34px;
+    border: 1px solid var(--color-border-default);
+    border-radius: 8px; background: var(--color-bg-overlay);
+    text-align: center; font-size: 14px; color: var(--color-text-primary);
+    font-family: var(--font-heading-cn);
+  }
+  .al-info { width: 100%; font-size: 13px; color: var(--color-text-muted); margin-bottom: 2px; }
+
   /* ===== 年龄确认弹窗（首次进入） ===== */
   .age-gate {
     position: fixed; inset: 0; z-index: 9999;
@@ -416,7 +495,9 @@
     var row = document.createElement('div');
     row.className = 'tree-row';
     var isFolder = node.type === 'folder';
-    var hasChildren = isFolder && node.children && node.children.length;
+    // 侧边栏只显示到最低一级文件夹，不显示文章（文章在文件夹页内分页显示）
+    var folderChildren = (node.children || []).filter(function (c) { return c.type === 'folder'; });
+    var hasChildren = isFolder && folderChildren.length > 0;
 
     if (hasChildren) {
       var btn = document.createElement('button');
@@ -455,7 +536,7 @@
       var ul = document.createElement('ul');
       ul.className = 'tree-children';
       ul.hidden = true;
-      (node.children || []).forEach(function (child) {
+      folderChildren.forEach(function (child) {
         ul.appendChild(makeNode(child));
       });
       li.appendChild(ul);
@@ -491,6 +572,118 @@
     });
     var label = routeLabels[route];
     if (label) label.classList.add('active');
+  }
+
+  /* ---------- 侧边栏底部联系方式 ---------- */
+  function buildContacts() {
+    var wrap = document.createElement('div');
+    wrap.className = 'site-contacts';
+    wrap.innerHTML =
+      '<div class="site-contacts-title">找到组织</div>' +
+      '<a class="contact-row" href="https://t.me/tougao1of5" target="_blank" rel="noopener"><img src="/icons/telegram.svg" alt="">Telegram 频道</a>' +
+      '<a class="contact-row" href="https://t.me/chat5of5" target="_blank" rel="noopener"><img src="/icons/telegram.svg" alt="">Telegram 交流群</a>' +
+      '<a class="contact-row" href="https://x.com/RiverWayfarer" target="_blank" rel="noopener"><img src="/icons/x.svg" alt="">X（原 Twitter）</a>';
+    return wrap;
+  }
+
+  /* ---------- 文件夹页：文章列表 + 分页（每页 20 篇） ---------- */
+  var PAGE_SIZE = 20;
+  var folderByRoute = {};
+  var pageState = {}; // route -> 当前页码
+
+  function indexFolders(node) {
+    if (node.type === 'folder') {
+      folderByRoute[node.route] = node;
+      (node.children || []).forEach(indexFolders);
+    }
+  }
+
+  function pageNumbers(current, total) {
+    if (total <= 7) {
+      var all = [];
+      for (var i = 1; i <= total; i++) all.push(i);
+      return all;
+    }
+    var set = {};
+    [1, 2, total - 1, total, current - 1, current, current + 1].forEach(function (n) {
+      if (n >= 1 && n <= total) set[n] = true;
+    });
+    var nums = Object.keys(set).map(Number).sort(function (a, b) { return a - b; });
+    var out = [];
+    for (var j = 0; j < nums.length; j++) {
+      if (j > 0 && nums[j] - nums[j - 1] > 1) out.push('…');
+      out.push(nums[j]);
+    }
+    return out;
+  }
+
+  function renderArticleList(container, node) {
+    var articles = (node.children || []).filter(function (c) { return c.type === 'article'; });
+    var total = articles.length;
+    var pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+    var page = pageState[node.route] || 1;
+    if (page > pages) page = pages;
+    if (page < 1) page = 1;
+    pageState[node.route] = page;
+
+    var start = (page - 1) * PAGE_SIZE;
+    var items = articles.slice(start, start + PAGE_SIZE);
+    var html = '<div class="al-head">文章列表<span class="al-count">共 ' + total + ' 篇</span></div>';
+    html += '<ul class="al-items">' + items.map(function (a) {
+      return '<li><a href="#' + a.route + '"><img src="/icons/article.svg" alt="">' + escapeHtml(a.title) + '</a></li>';
+    }).join('') + '</ul>';
+
+    if (pages > 1) {
+      html += '<div class="al-pager">';
+      html += '<div class="al-info">第 ' + page + ' / ' + pages + ' 页 · 每页 ' + PAGE_SIZE + ' 篇</div>';
+      html += '<button data-act="prev"' + (page <= 1 ? ' disabled' : '') + '>‹ 上一页</button>';
+      pageNumbers(page, pages).forEach(function (n) {
+        if (n === '…') { html += '<span class="al-ellipsis">…</span>'; }
+        else { html += '<button data-act="page" data-page="' + n + '"' + (n === page ? ' class="current"' : '') + '>' + n + '</button>'; }
+      });
+      html += '<button data-act="next"' + (page >= pages ? ' disabled' : '') + '>下一页 ›</button>';
+      html += '<span class="al-jump">跳到 <input type="number" min="1" max="' + pages + '" value="' + page + '"> 页 <button data-act="go">确定</button></span>';
+      html += '</div>';
+    }
+    container.innerHTML = html;
+
+    Array.prototype.forEach.call(container.querySelectorAll('button'), function (btn) {
+      btn.addEventListener('click', function () {
+        var act = btn.getAttribute('data-act');
+        var cur = pageState[node.route] || 1;
+        if (act === 'prev') pageState[node.route] = cur - 1;
+        else if (act === 'next') pageState[node.route] = cur + 1;
+        else if (act === 'page') pageState[node.route] = parseInt(btn.getAttribute('data-page'), 10);
+        else if (act === 'go') {
+          var v = parseInt(container.querySelector('.al-jump input').value, 10);
+          if (!isNaN(v)) pageState[node.route] = v;
+        } else { return; }
+        renderArticleList(container, node);
+        container.scrollIntoView({ block: 'start' });
+      });
+    });
+  }
+
+  function ensureArticleList() {
+    var content = document.querySelector('.page-content');
+    if (!content) return;
+    var node = folderByRoute[currentRoute()];
+    var existing = content.querySelector('.article-list');
+    if (!node) { if (existing) existing.remove(); return; }
+    var hasArticles = (node.children || []).some(function (c) { return c.type === 'article'; });
+    if (!hasArticles) { if (existing) existing.remove(); return; }
+    if (existing) return;
+    var container = document.createElement('div');
+    container.className = 'article-list';
+    content.appendChild(container);
+    renderArticleList(container, node);
+  }
+
+  var ensureQueued = false;
+  function queueEnsure() {
+    if (ensureQueued) return;
+    ensureQueued = true;
+    requestAnimationFrame(function () { ensureQueued = false; ensureArticleList(); });
   }
 
   /* ---------- 启动 ---------- */
@@ -544,6 +737,8 @@
 
       var tree = buildTree(data.tree);
       var searchBox = buildSearchBox();
+      var contacts = buildContacts();
+      indexFolders(data.tree);
       var tries = 0;
       var timer = setInterval(function () {
         var sidebar = document.querySelector('.Sidebar');
@@ -551,13 +746,18 @@
         if (sidebar) {
           sidebar.insertBefore(searchBox, sidebar.firstChild);
           sidebar.insertBefore(tree, searchBox.nextSibling);
+          sidebar.insertBefore(contacts, tree.nextSibling);
           syncActive();
+          queueEnsure();
           clearInterval(timer);
         } else if (tries > 60) {
           clearInterval(timer);
         }
       }, 100);
       window.addEventListener('hashchange', syncActive);
+      window.addEventListener('hashchange', queueEnsure);
+      // 正文由 Docute 在路由切换时重渲染，监听 DOM 变化以便把文章列表补进文件夹页
+      new MutationObserver(queueEnsure).observe(document.body, { childList: true, subtree: true });
     })
     .catch(function (err) {
       document.getElementById('docute').innerHTML =
