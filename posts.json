@@ -5,8 +5,44 @@
     "path": "posts",
     "route": "/",
     "hasIndex": true,
-    "title": "文档目录",
+    "title": "商先生的调教小屋",
     "children": [
+      {
+        "type": "folder",
+        "name": "X精选",
+        "path": "posts/X精选",
+        "route": "/posts/X精选/",
+        "hasIndex": true,
+        "title": "X 精选",
+        "children": []
+      },
+      {
+        "type": "folder",
+        "name": "公告规矩",
+        "path": "posts/公告规矩",
+        "route": "/posts/公告规矩/",
+        "hasIndex": true,
+        "title": "公告规矩",
+        "children": []
+      },
+      {
+        "type": "folder",
+        "name": "原创",
+        "path": "posts/原创",
+        "route": "/posts/原创/",
+        "hasIndex": true,
+        "title": "原创",
+        "children": []
+      },
+      {
+        "type": "folder",
+        "name": "合集资源",
+        "path": "posts/合集资源",
+        "route": "/posts/合集资源/",
+        "hasIndex": true,
+        "title": "合集资源",
+        "children": []
+      },
       {
         "type": "folder",
         "name": "指南",
@@ -23,6 +59,15 @@
             "title": "如何添加文章"
           }
         ]
+      },
+      {
+        "type": "folder",
+        "name": "网盘杂货",
+        "path": "posts/网盘杂货",
+        "route": "/posts/网盘杂货/",
+        "hasIndex": true,
+        "title": "网盘杂货",
+        "children": []
       },
       {
         "type": "folder",
