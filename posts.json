@@ -23,15 +23,7 @@
         "route": "/posts/01-合集资源/",
         "hasIndex": true,
         "title": "合集资源",
-        "children": [
-          {
-            "type": "article",
-            "name": "最新验证",
-            "path": "posts/01-合集资源/最新验证.md",
-            "route": "/posts/01-合集资源/最新验证",
-            "title": "最新验证文章"
-          }
-        ]
+        "children": []
       },
       {
         "type": "folder",
