@@ -4,7 +4,95 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <title>文档</title>
+<!-- 中文字体（按 anthropic-style-cn 的 typography-cn 规范，CDN 引入） -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css">
+<!-- Latin 品牌字体 Poppins + Lora，UI 字体 Noto Sans SC，代码字体 JetBrains Mono -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Poppins:wght@300;400;500;600&family=Noto+Sans+SC:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="https://unpkg.com/docute@4/dist/docute.css">
+<style>
+  /* Anthropic 风格 Token（取自 anthropic-style-cn 的 assets/base.css） */
+  :root {
+    --color-bg-base: #ECE9E0;
+    --color-bg-raised: #F5F3EC;
+    --color-bg-overlay: #FDFCF8;
+    --color-bg-inverted: #141413;
+    --color-bg-sidebar: #F0EDE4;
+    --color-text-primary: #141413;
+    --color-text-secondary: #6B6860;
+    --color-text-muted: #B0AEA5;
+    --color-text-link: #C96442;
+    --color-border-default: #D8D5CC;
+    --color-border-subtle: #E8E6DC;
+    --color-accent-orange: #D97757;
+    --color-accent-warm: #C96442;
+    --font-display-cn: 'Lora', 'LXGW WenKai', 'Songti SC', 'STSong', 'SimSun', serif;
+    --font-body-cn: 'Lora', 'LXGW WenKai', 'Songti SC', 'STSong', 'SimSun', serif;
+    --font-heading-cn: 'Poppins', 'Noto Sans SC', 'Source Han Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    --font-mono: 'JetBrains Mono', 'Fira Code', Consolas, Menlo, monospace;
+    --ease-default: cubic-bezier(0.16, 1, 0.3, 1);
+    --duration-slow: 400ms;
+  }
+
+  /* 正文：衬线叙事感，中文行高 1.75 */
+  body {
+    font-family: var(--font-body-cn);
+    font-size: 16px;
+    line-height: 1.75;
+    background:
+      radial-gradient(ellipse 80% 60% at 20% 10%, rgba(217, 119, 87, 0.06) 0%, transparent 60%),
+      var(--color-bg-base);
+  }
+  .Main { background: transparent; }
+
+  /* 标题：Lora + 霞鹜文楷，中文标题字重 400 */
+  .page-content h1, .page-content h2, .page-content h3,
+  .page-content h4, .page-content h5, .page-content h6,
+  .page-title {
+    font-family: var(--font-display-cn);
+    font-weight: 400;
+    color: var(--color-text-primary);
+    letter-spacing: 0.01em;
+  }
+  .page-content h2 { border-bottom: 1px solid var(--color-border-default); }
+  .page-content p { color: var(--color-text-primary); }
+
+  /* UI 文字：Poppins + 思源黑体 */
+  .site-title, .header-nav, .SidebarItem, .ItemTitle span,
+  .PageToc, .DocuteSelect, button, input {
+    font-family: var(--font-heading-cn);
+  }
+  .site-title { font-weight: 500; letter-spacing: 0.02em; }
+
+  /* 引用块：暖色面板 + 橙色左边框 */
+  .page-content blockquote {
+    background: var(--color-bg-raised);
+    border-left: 4px solid var(--color-accent-orange);
+    border-radius: 0 8px 8px 0;
+    color: var(--color-text-secondary);
+  }
+  .page-content hr { background-color: var(--color-border-default); }
+  .note { background: var(--color-bg-raised); }
+
+  /* 选区与焦点：唯一的橙 */
+  ::selection { background: rgba(217, 119, 87, 0.25); }
+  :focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(217, 119, 87, 0.35);
+  }
+
+  /* 标志动效：内容自下而上淡入（只动 transform / opacity） */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .page-content { animation: fadeUp var(--duration-slow) var(--ease-default); }
+  @media (prefers-reduced-motion: reduce) {
+    .page-content { animation: none; }
+  }
+</style>
 </head>
 <body>
 <div id="docute"></div>
@@ -20,7 +108,45 @@
           { title: '首页', link: '/' }
         ]
       }
-    ]
+    ],
+    cssVariables: {
+      accentColor: '#D97757',
+      pageBackground: '#ECE9E0',
+      headerBackground: '#F5F3EC',
+      headerTextColor: '#141413',
+      textColor: '#141413',
+      linkColor: '#C96442',
+      sidebarBackground: '#F0EDE4',
+      sidebarLinkColor: '#6B6860',
+      sidebarLinkActiveColor: '#141413',
+      sidebarLinkArrowColor: '#D97757',
+      mainBackground: 'transparent',
+      borderColor: '#D8D5CC',
+      navLinkColor: '#141413',
+      navLinkBorderColor: '#D97757',
+      codeFont: "'JetBrains Mono', 'Fira Code', Consolas, Menlo, monospace",
+      codeBlockBackground: '#141413',
+      codeBlockTextColor: '#FAF9F5',
+      codeBlockShadowColor: 'transparent',
+      codeBlockShadowWidth: '0px',
+      highlightedLineBackground: 'rgba(217, 119, 87, 0.15)',
+      highlightedLineBorderColor: '#D97757',
+      inlineCodeColor: '#C96442',
+      inlineCodeBackground: 'rgba(217, 119, 87, 0.12)',
+      tipColor: '#5A89B8',
+      successColor: '#6B8F47',
+      warningColor: '#C9943A',
+      dangerColor: '#C0453A',
+      loaderPrimaryColor: '#D97757',
+      loaderSecondaryColor: '#E8E6DC',
+      tableHeaderBackground: '#F5F3EC',
+      tableHeaderColor: '#6B6860',
+      searchIconColor: '#B0AEA5',
+      searchFocusBorderColor: '#D97757',
+      searchFocusIconColor: '#D97757',
+      searchResultBackground: '#FDFCF8',
+      searchResultHoverBackground: '#F5F3EC'
+    }
   })
 </script>
 </body>
