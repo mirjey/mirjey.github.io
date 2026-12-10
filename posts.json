@@ -51,40 +51,6 @@
         "hasIndex": true,
         "title": "网盘杂货",
         "children": []
-      },
-      {
-        "type": "folder",
-        "name": "05-指南",
-        "path": "posts/05-指南",
-        "route": "/posts/05-指南/",
-        "hasIndex": true,
-        "title": "指南",
-        "children": [
-          {
-            "type": "article",
-            "name": "如何添加文章",
-            "path": "posts/05-指南/如何添加文章.md",
-            "route": "/posts/05-指南/如何添加文章",
-            "title": "如何添加文章"
-          }
-        ]
-      },
-      {
-        "type": "folder",
-        "name": "06-随笔",
-        "path": "posts/06-随笔",
-        "route": "/posts/06-随笔/",
-        "hasIndex": false,
-        "title": "随笔",
-        "children": [
-          {
-            "type": "article",
-            "name": "第一篇随笔",
-            "path": "posts/06-随笔/第一篇随笔.md",
-            "route": "/posts/06-随笔/第一篇随笔",
-            "title": "第一篇随笔"
-          }
-        ]
       }
     ]
   }
