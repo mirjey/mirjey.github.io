@@ -56,15 +56,11 @@ def parent_route(rel):
 
 def tree_markdown(node):
     lines = ["# " + node["title"], ""]
+    # 文件夹页只列子文件夹；文章由前端在页面内分页显示（每页 20 篇）
     for child in node["children"]:
         if child["type"] == "folder":
             lines.append(
                 '- <img class="tree-icon" src="/icons/folder.svg" alt=""> [%s](%s)'
-                % (child["title"], child["route"])
-            )
-        else:
-            lines.append(
-                '- <img class="tree-icon" src="/icons/article.svg" alt=""> [%s](%s)'
                 % (child["title"], child["route"])
             )
     if node["path"] != "posts":
