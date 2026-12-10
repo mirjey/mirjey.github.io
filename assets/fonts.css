@@ -1,4 +1,4 @@
-/* 本地字体（全部自托管于 /assets/fonts/，子集化 woff2：ASCII + 常用标点 + CJK 主块） */
+/* 本地字体（全部自托管于 /assets/fonts/，全量字体转 woff2，未做子集化，覆盖全部字形） */
 @font-face {
   font-family: 'LXGW WenKai';
   src: url('/assets/fonts/lxgw-wenkai.woff2') format('woff2');
