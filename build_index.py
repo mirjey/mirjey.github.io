@@ -90,9 +90,11 @@ def scan(dirpath, rel):
         with open(os.path.join(dirpath, "INDEX.MD"), encoding="utf-8") as fh:
             index_text = fh.read()
         node["hasIndex"] = True
+    # 显示名去掉排序用的数字前缀（如 00-公告规矩 显示为 公告规矩）
+    display_name = re.sub(r"^\d+-", "", node["name"])
     node["title"] = (
         (first_heading(index_text) if index_text else None)
-        or ("全部文章" if is_root else node["name"])
+        or ("全部文章" if is_root else display_name)
     )
 
     # 先递归子文件夹
