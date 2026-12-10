@@ -208,6 +208,61 @@
   .tree-label:hover { color: var(--color-text-primary); }
   .tree-label.active { color: var(--color-text-primary); font-weight: 600; }
 
+  /* ===== 年龄确认弹窗（首次进入） ===== */
+  .age-gate {
+    position: fixed; inset: 0; z-index: 9999;
+    background: rgba(20, 20, 19, 0.72);
+    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+    display: flex; align-items: center; justify-content: center;
+    padding: 20px;
+    font-family: var(--font-heading-cn);
+  }
+  .age-gate-card {
+    background: var(--color-bg-overlay);
+    border: 1px solid var(--color-border-default);
+    border-radius: 16px;
+    max-width: 420px; width: 100%;
+    padding: 32px 28px;
+    text-align: center;
+    box-shadow: 0 24px 60px rgba(20, 20, 19, 0.35);
+  }
+  .age-gate-badge {
+    display: inline-block;
+    border: 2px solid var(--color-accent-orange);
+    color: var(--color-accent-orange);
+    font-weight: 600; border-radius: 999px;
+    padding: 2px 12px; margin-bottom: 14px;
+  }
+  .age-gate-title {
+    font-family: var(--font-display-cn);
+    font-size: 26px; color: var(--color-text-primary);
+    margin-bottom: 10px;
+  }
+  .age-gate-text {
+    font-size: 14px; line-height: 1.75;
+    color: var(--color-text-secondary);
+    margin-bottom: 20px;
+  }
+  .age-btn {
+    display: block; width: 100%;
+    padding: 12px; border-radius: 10px;
+    font-size: 15px; cursor: pointer;
+    border: 1px solid var(--color-border-default);
+    background: transparent; color: var(--color-text-secondary);
+    margin-top: 10px;
+    font-family: var(--font-heading-cn);
+  }
+  .age-btn-primary {
+    background: var(--color-accent-orange);
+    border-color: var(--color-accent-orange);
+    color: #FAF9F5; font-weight: 600; margin-top: 0;
+  }
+  .age-btn-primary:hover { background: var(--color-accent-warm); }
+  .age-gate-note {
+    font-size: 12px; color: var(--color-text-muted);
+    margin-top: 16px; line-height: 1.6;
+  }
+
   /* 引用块：暖色面板 + 橙色左边框 */
   .page-content blockquote {
     background: var(--color-bg-raised);
@@ -238,6 +293,35 @@
 </style>
 </head>
 <body>
+<!-- 年龄确认：首次进入弹出，确认后记住选择 -->
+<div id="ageGate" class="age-gate" role="dialog" aria-modal="true">
+  <div class="age-gate-card">
+    <div class="age-gate-badge">18+</div>
+    <div class="age-gate-title">进门之前</div>
+    <p class="age-gate-text">「商先生的调教小屋」包含成人向内容，仅限年满 18 周岁的成年人进入。请先确认你的年龄与意愿。</p>
+    <button id="ageYes" class="age-btn age-btn-primary" type="button">我已成年 · 继续进入</button>
+    <button id="ageNo" class="age-btn" type="button">我未成年 · 离开</button>
+    <p class="age-gate-note">点击“继续进入”即表示你已年满 18 周岁，并同意仅出于个人欣赏目的浏览本站内容。</p>
+  </div>
+</div>
+<script>
+  (function () {
+    var KEY = 'shang-age-confirmed';
+    var gate = document.getElementById('ageGate');
+    var confirmed = false;
+    try { confirmed = localStorage.getItem(KEY) === '1'; } catch (e) {}
+    if (confirmed) { gate.style.display = 'none'; return; }
+    document.body.style.overflow = 'hidden';
+    document.getElementById('ageYes').addEventListener('click', function () {
+      try { localStorage.setItem(KEY, '1'); } catch (e) {}
+      gate.style.display = 'none';
+      document.body.style.overflow = '';
+    });
+    document.getElementById('ageNo').addEventListener('click', function () {
+      location.href = 'https://www.google.com';
+    });
+  })();
+</script>
 <div id="docute"></div>
 <script src="/assets/docute.js"></script>
 <script>
