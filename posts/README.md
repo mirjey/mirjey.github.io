@@ -8,7 +8,7 @@
 
 ## 最新文章
 
-- <img class="tree-icon" src="/icons/article.svg" alt=""> [泡妞秘籍4.0](/posts/02-X精选/泡妞秘籍4.0) · X 精选 · 2026-12-10
+- <img class="tree-icon" src="/icons/article.svg" alt=""> [如何拿下精神小妹（七步实操）](/posts/02-X精选/如何拿下精神小妹) · X 精选 · 2026-12-10
 
 ## 找到组织
 
