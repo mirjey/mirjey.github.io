@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>文档</title>
+<title>商先生的调教小屋</title>
 <!-- 全部资源本地化：字体、Docute 的 CSS/JS 均自托管于 /assets/，不依赖任何 CDN -->
 <link rel="stylesheet" href="/assets/fonts.css">
 <link rel="stylesheet" href="/assets/docute.css">
@@ -137,6 +137,28 @@
     font-size: 13px;
     color: var(--color-text-muted);
     padding: 6px 10px;
+  }
+
+  /* ===== 全站评论区（CommentBox.io，全站共用一个评论区） ===== */
+  .site-comments {
+    margin-left: var(--sidebar-width, 300px);
+    padding: 8px 2.5rem 72px;
+  }
+  .site-comments-inner {
+    max-width: 770px;
+    margin: 0 auto;
+    border-top: 1px solid var(--color-border-default);
+    padding-top: 28px;
+  }
+  .site-comments-title {
+    font-family: var(--font-display-cn);
+    font-size: 24px;
+    font-weight: 400;
+    color: var(--color-text-primary);
+    margin-bottom: 12px;
+  }
+  @media (max-width: 768px) {
+    .site-comments { margin-left: 0; padding: 8px 20px 56px; }
   }
 
   /* ===== 侧边栏目录树（单根，逐级展开） ===== */
@@ -393,7 +415,7 @@
     .then(function (data) {
       new Docute({
         target: '#docute',
-        title: '文档',
+        title: '商先生的调教小屋',
         layout: 'wide',
         sidebar: [],
         cssVariables: {
@@ -457,6 +479,26 @@
       document.getElementById('docute').innerHTML =
         '<p style="padding:2rem;font-family:sans-serif">目录加载失败，请先运行 build_index.py 生成 posts.json。' + escapeHtml(String(err)) + '</p>';
     });
+</script>
+
+<!-- 全站评论区：挂在每页正文下方，所有页面共用同一个评论区 -->
+<div class="site-comments">
+  <div class="site-comments-inner">
+    <div class="site-comments-title">评论区</div>
+    <div class="commentbox" id="site-comments"></div>
+  </div>
+</div>
+<script src="/assets/commentbox.min.js"></script>
+<script>
+  commentBox('5669454813855744-proj', {
+    textColor: '#141413',
+    subtextColor: '#6B6860',
+    sortOrder: 'newest',
+    // 站点使用 hash 路由：不碰 hash，把评论区标识固定为全站唯一值，保证所有页面共用一个评论区
+    createBoxUrl: function (boxId, pageLocation) {
+      return pageLocation.origin + pageLocation.pathname + '?box=' + boxId;
+    }
+  });
 </script>
 </body>
 </html>
