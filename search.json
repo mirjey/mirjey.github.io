@@ -2,7 +2,7 @@
   {
     "title": "商先生的调教小屋",
     "route": "/",
-    "text": "商先生的调教小屋 这里是商先生的私密小屋——一座只接待成年人的资源站。以调教文化为主题，整理合集、转发精选、发布原创，也堆放各种网盘资源。进门先看说明，逛起来更顺手。 这里有什么 - 合集资源 ——成套整理好的图包与视频合集，一篇一个合集。进入合集资源 - X 精选 ——从 X（原 Twitter）转发来的精选内容，均注明出处。进入 X 精选 - 原创专区 ——商先生自己的原创内容。进入原创专区 - 网盘杂货 ——乱七八糟的网盘资源汇总，链接与提取码都在文章里。进入网盘杂货 - 公告规矩 ——小屋的规矩、更新动态与各类说明，第一次来建议先看。进入公告规矩 怎么用这间小屋 - 找内容 ：左侧目录点标题前的小箭头逐级展开（目录只列文件夹），点文件夹名进入该文件夹，文章在页面里分页显示，每页 20 篇，可翻页或输入页码跳转。 - 搜索 ：左上方搜索框可以搜标题，也可以搜正文内容。 - 评论 ：每个页面下方都有评论区，全站共用一个（留言需先登录 CommentBox）。 - 网盘资源 ：提取码写在对应文章里；发现链接失效，请到任意页面下方的评论区反馈。 找到组织 更新推送与日常交流都在下面这三个地方，欢迎加入： Telegram 频道 更新推送，第一时间上新 Telegram 交流群 日常聊天与资源反馈 X（原 Twitter） 商先生的日常与转发 .link-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 16px 0 8px; } .link-card { display: flex; flex-direction: column; padding: 16px; border: 1px solid D8D5CC; border-radius: 12px; background: FDFCF8; text-decoration: none; } .link-card:hover { border-color: D97757; } .link-card img { width: 28px; height: 28px; margin-bottom: 10px; } .lc-main { font-weight: 600; color: 141413; } .lc-sub { font-size: 13px; color: 6B6860; margin-top: 2px; } 本站内容仅供成年人个人欣赏，来源于网络整理与分享；如有侵权，请通过评论区或上方社交渠道联系删除。未满 18 周岁请勿浏览本站。"
+    "text": "商先生的调教小屋 一座只接待成年人的私密资源站：调教主题的合集、X 转发精选、原创与网盘资源，都堆在这里。 找内容：点左上角 打开目录，按分区慢慢逛；也可以用目录上方的搜索框直接搜标题和正文。 最新文章 找到组织 更新推送与日常交流都在下面这三个地方，欢迎加入： Telegram 频道 更新推送，第一时间上新 Telegram 交流群 日常聊天与资源反馈 X（原 Twitter） 商先生的日常与转发 .link-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 16px 0 8px; } .link-card { display: flex; flex-direction: column; padding: 16px; border: 1px solid D8D5CC; border-radius: 12px; background: FDFCF8; text-decoration: none; } .link-card:hover { border-color: D97757; } .link-card img { width: 28px; height: 28px; margin-bottom: 10px; } .lc-main { font-weight: 600; color: 141413; } .lc-sub { font-size: 13px; color: 6B6860; margin-top: 2px; } 本站内容仅供成年人个人欣赏，来源于网络整理与分享；如有侵权，请通过评论区或上方社交渠道联系删除。未满 18 周岁请勿浏览本站。"
   },
   {
     "title": "公告规矩",
@@ -28,25 +28,5 @@
     "title": "网盘杂货",
     "route": "/posts/04-网盘杂货/",
     "text": "网盘杂货 各种网盘资源汇总，链接与提取码都在各篇文章内；发现链接失效，请到任意页面下方的评论区反馈。内容陆续更新中。"
-  },
-  {
-    "title": "指南",
-    "route": "/posts/05-指南/",
-    "text": "指南 这个分类放使用说明类的文章。 - 如何添加文章"
-  },
-  {
-    "title": "如何添加文章",
-    "route": "/posts/05-指南/如何添加文章",
-    "text": "如何添加文章 整个站点只需要维护 posts/ 一个文件夹，具体规则如下。 写文章 1. 在 posts/ 里新建一个 .md 文件，可以放在子文件夹里分类。 2. 正文第一行写一个 标题 ，这个标题会成为目录、文件树和搜索结果里显示的标题；文件名可以随意。 3. 文件夹里放一个全大写的 INDEX.MD ，点进这个文件夹时默认显示它的内容，相当于分类的目录页。 4. 文件夹如果没有 INDEX.MD 也不报错，进入时会显示自动生成的文件树页，列出下层文件夹和文章。 更新网站 写完后在仓库根目录运行一次构建脚本： 它会重新生成目录数据 posts.json 、搜索索引 search.json ，以及每个文件夹的页面文件。把文章和这些生成的文件一起提交推送，网站就会自动更新，全程不用碰 index.html 。"
-  },
-  {
-    "title": "随笔",
-    "route": "/posts/06-随笔/",
-    "text": "第一篇随笔"
-  },
-  {
-    "title": "第一篇随笔",
-    "route": "/posts/06-随笔/第一篇随笔",
-    "text": "第一篇随笔 这是一个示例分类，故意没有放 INDEX.MD ——点进「随笔」文件夹时，看到的就是自动生成的文件树页面。 删掉这篇文章，或者换成自己的内容即可。"
   }
 ]
