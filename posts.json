@@ -75,7 +75,7 @@
         "path": "posts/06-随笔",
         "route": "/posts/06-随笔/",
         "hasIndex": false,
-        "title": "06-随笔",
+        "title": "随笔",
         "children": [
           {
             "type": "article",
