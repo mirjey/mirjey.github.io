@@ -66,6 +66,23 @@
         "hasIndex": true,
         "title": "网盘杂货",
         "children": []
+      },
+      {
+        "type": "folder",
+        "name": "05-调教任务",
+        "path": "posts/05-调教任务",
+        "route": "/posts/05-调教任务/",
+        "hasIndex": true,
+        "title": "调教任务",
+        "children": [
+          {
+            "type": "article",
+            "name": "母狗惩罚计划50条",
+            "path": "posts/05-调教任务/母狗惩罚计划50条.md",
+            "route": "/posts/05-调教任务/母狗惩罚计划50条",
+            "title": "母狗惩罚计划50条"
+          }
+        ]
       }
     ]
   }
