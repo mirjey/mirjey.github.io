@@ -58,6 +58,14 @@
   .page-content h2 { border-bottom: 1px solid var(--color-border-default); }
   .page-content p { color: var(--color-text-primary); }
 
+  /* 长链接/长英文串自动断行，避免移动端把页面撑宽 */
+  .page-content { overflow-wrap: break-word; }
+  .page-content a { overflow-wrap: anywhere; word-break: break-word; }
+  .page-content code { overflow-wrap: anywhere; }
+  .page-content pre { overflow-x: auto; }
+  .page-content img { max-width: 100%; height: auto; }
+  .page-content table { display: block; overflow-x: auto; }
+
   /* UI 文字：Poppins + 思源黑体 */
   .site-title, .header-nav, .DocuteSelect, button, input {
     font-family: var(--font-heading-cn);
