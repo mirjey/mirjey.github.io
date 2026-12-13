@@ -219,6 +219,12 @@
   }
   .tree-label:hover { color: var(--color-text-primary); }
   .tree-label.active { color: var(--color-text-primary); font-weight: 600; }
+  .tree-count {
+    flex: none;
+    color: var(--color-text-muted);
+    font-family: var(--font-heading-cn);
+    font-size: 12px;
+  }
 
   /* ===== 侧边栏底部联系方式 ===== */
   .site-contacts {
@@ -517,6 +523,15 @@
     n.btn.classList.toggle('open', open);
   }
 
+  // 文件夹下文章总数（含子文件夹）
+  function countArticles(node) {
+    var n = 0;
+    (node.children || []).forEach(function (c) {
+      n += c.type === 'article' ? 1 : countArticles(c);
+    });
+    return n;
+  }
+
   function makeNode(node) {
     var li = document.createElement('li');
     var row = document.createElement('div');
@@ -556,6 +571,12 @@
       a.addEventListener('click', function () { setOpen(node.route, true); });
     }
     row.appendChild(a);
+    if (isFolder) {
+      var cnt = document.createElement('span');
+      cnt.className = 'tree-count';
+      cnt.textContent = '(' + countArticles(node) + ')';
+      row.appendChild(cnt);
+    }
     routeLabels[node.route] = a;
     li.appendChild(row);
 
