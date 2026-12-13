@@ -25,7 +25,7 @@
   </a>
   <a class="link-card" href="https://x.com/RiverWayfarer" target="_blank" rel="noopener">
     <img src="/icons/x.svg" alt="X">
-    <span class="lc-main">X（原 Twitter）</span>
+    <span class="lc-main">X</span>
     <span class="lc-sub">商先生的日常与转发</span>
   </a>
 </div>
