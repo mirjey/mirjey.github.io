@@ -384,6 +384,6 @@ cheng kratos
 
 ---
 
-> 出处：X（原 Twitter）@kongjieyu0619，发布于 2025-07-17
+> 出处：X @kongjieyu0619，发布于 2025-07-17
 > 原文链接：https://x.com/kongjieyu0619/status/1945737461587661298
 > 本站转载仅作分享，版权归原作者所有。
