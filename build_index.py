@@ -131,7 +131,8 @@ def scan(dirpath, rel, section=None):
         full = os.path.join(dirpath, name)
         if os.path.isdir(full) and not name.startswith("."):
             node["children"].append(scan(full, rel + "/" + name, node["title"] if is_root else section))
-    # 再收文章
+    # 再收文章（按文件修改时间倒序，最新在最前）
+    articles = []
     for name in entries:
         full = os.path.join(dirpath, name)
         if (
@@ -145,14 +146,19 @@ def scan(dirpath, rel, section=None):
             base = re.sub(r"\.md$", "", name, flags=re.I)
             title = first_heading(text) or base
             route = "/" + rel + "/" + base
-            node["children"].append(
-                {
-                    "type": "article",
-                    "name": base,
-                    "path": rel + "/" + name,
-                    "route": route,
-                    "title": title,
-                }
+            mtime = os.path.getmtime(full)
+            articles.append(
+                (
+                    mtime,
+                    {
+                        "type": "article",
+                        "name": base,
+                        "path": rel + "/" + name,
+                        "route": route,
+                        "title": title,
+                        "date": datetime.datetime.fromtimestamp(mtime).strftime("%Y-%m-%d"),
+                    },
+                )
             )
             all_articles.append(
                 {
@@ -165,6 +171,9 @@ def scan(dirpath, rel, section=None):
             search_index.append(
                 {"title": title, "route": route, "text": strip_md(text)[:MAX_TEXT]}
             )
+
+    articles.sort(key=lambda a: a[0], reverse=True)
+    node["children"].extend(a[1] for a in articles)
 
     # 文件夹页面自身的搜索条目（INDEX 内容或文件树条目标题）
     if index_text is not None:
