@@ -226,6 +226,23 @@
             "title": "网黄主播模拟器（AI角色扮演提示词）"
           }
         ]
+      },
+      {
+        "type": "folder",
+        "name": "07-文案",
+        "path": "posts/07-文案",
+        "route": "/posts/07-文案/",
+        "hasIndex": true,
+        "title": "文案",
+        "children": [
+          {
+            "type": "article",
+            "name": "椅子自慰展示与乳头拉扯羞辱文案",
+            "path": "posts/07-文案/椅子自慰展示与乳头拉扯羞辱文案.md",
+            "route": "/posts/07-文案/椅子自慰展示与乳头拉扯羞辱文案",
+            "title": "椅子自慰展示与乳头拉扯羞辱文案"
+          }
+        ]
       }
     ]
   }
