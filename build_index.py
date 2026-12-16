@@ -19,6 +19,7 @@ import json
 import os
 import re
 import sys
+from xml.sax.saxutils import escape as xml_escape
 from urllib.parse import quote
 
 
@@ -166,6 +167,7 @@ def scan(dirpath, rel, section=None):
                     "route": route,
                     "mtime": os.path.getmtime(full),
                     "section_key": rel.split("/")[1] if rel != "posts" else None,
+                    "summary": strip_md(text).removeprefix(title).strip()[:200],
                 }
             )
             search_index.append(
@@ -198,6 +200,43 @@ def scan(dirpath, rel, section=None):
     return node
 
 
+SITE_URL = "https://mirjey.github.io"
+FEED_TITLE = "商先生的调教小屋"
+FEED_SUBTITLE = "一座只接待成年人的私密资源站：理论教程、调教任务、AI提示词、合集与网盘资源，都堆在这里。"
+
+
+def write_feed():
+    """生成 Atom 订阅源 feed.xml：全站文章按文件修改时间倒序，取前 20 篇。"""
+    items = sorted(all_articles, key=lambda a: a["mtime"], reverse=True)[:20]
+    def ts(mtime):
+        return datetime.datetime.fromtimestamp(mtime, datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    updated = ts(items[0]["mtime"]) if items else ts(0)
+    lines = [
+        '<?xml version="1.0" encoding="utf-8"?>',
+        '<feed xmlns="http://www.w3.org/2005/Atom">',
+        "  <title>%s</title>" % xml_escape(FEED_TITLE),
+        "  <subtitle>%s</subtitle>" % xml_escape(FEED_SUBTITLE),
+        '  <link href="%s/feed.xml" rel="self"/>' % SITE_URL,
+        '  <link href="%s/"/>' % SITE_URL,
+        "  <id>%s/</id>" % SITE_URL,
+        "  <updated>%s</updated>" % updated,
+    ]
+    for a in items:
+        url = SITE_URL + "/#" + quote(a["route"], safe="/")
+        lines += [
+            "  <entry>",
+            "    <title>%s</title>" % xml_escape(a["title"]),
+            '    <link href="%s"/>' % xml_escape(url, {'"': "&quot;"}),
+            "    <id>%s</id>" % xml_escape(url),
+            "    <updated>%s</updated>" % ts(a["mtime"]),
+            "    <summary>%s</summary>" % xml_escape(a["summary"]),
+            "  </entry>",
+        ]
+    lines.append("</feed>")
+    with open(os.path.join(ROOT, "feed.xml"), "w", encoding="utf-8") as fh:
+        fh.write("\n".join(lines) + "\n")
+
+
 def main():
     if not os.path.isdir(POSTS_DIR):
         print("找不到 posts/ 文件夹", file=sys.stderr)
@@ -217,6 +256,7 @@ def main():
     with open(os.path.join(ROOT, "posts.json"), "w", encoding="utf-8") as fh:
         json.dump({"tree": else_tree}, fh, ensure_ascii=False, indent=2)
     search_index.sort(key=lambda x: x["route"])
+    write_feed()
     with open(os.path.join(ROOT, "search.json"), "w", encoding="utf-8") as fh:
         json.dump(search_index, fh, ensure_ascii=False, indent=2)
     print(
