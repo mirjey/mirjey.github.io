@@ -60,6 +60,14 @@
         "children": [
           {
             "type": "article",
+            "name": "高效社交指南",
+            "path": "posts/02-理论教程/高效社交指南.md",
+            "route": "/posts/02-理论教程/高效社交指南",
+            "title": "高效社交指南",
+            "date": "2026-12-17"
+          },
+          {
+            "type": "article",
             "name": "玩胸新手与老手的区别",
             "path": "posts/02-理论教程/玩胸新手与老手的区别.md",
             "route": "/posts/02-理论教程/玩胸新手与老手的区别",
@@ -270,6 +278,14 @@
         "hasIndex": true,
         "title": "调教任务",
         "children": [
+          {
+            "type": "article",
+            "name": "甜蜜宠狗计划50条",
+            "path": "posts/05-调教任务/甜蜜宠狗计划50条.md",
+            "route": "/posts/05-调教任务/甜蜜宠狗计划50条",
+            "title": "甜蜜宠狗计划50条",
+            "date": "2026-12-17"
+          },
           {
             "type": "article",
             "name": "狗狗侍奉计划50条",
