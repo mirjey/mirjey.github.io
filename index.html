@@ -752,6 +752,22 @@
     requestAnimationFrame(function () { ensureQueued = false; ensureArticleList(); });
   }
 
+  /* ---------- 正文增强：外链新窗口 + 图片懒加载 ---------- */
+  function enhanceContent() {
+    var content = document.querySelector('.page-content');
+    if (!content) return;
+    Array.prototype.forEach.call(content.querySelectorAll('a[href]'), function (a) {
+      if (/^https?:\/\//.test(a.href) && a.host !== location.host) {
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+      }
+    });
+    Array.prototype.forEach.call(content.querySelectorAll('img'), function (img) {
+      img.loading = 'lazy';
+      img.decoding = 'async';
+    });
+  }
+
   /* ---------- 启动 ---------- */
   fetch('/posts.json')
     .then(function (r) { return r.json(); })
@@ -823,7 +839,8 @@
       window.addEventListener('hashchange', syncActive);
       window.addEventListener('hashchange', queueEnsure);
       // 正文由 Docute 在路由切换时重渲染，监听 DOM 变化以便把文章列表补进文件夹页
-      new MutationObserver(queueEnsure).observe(document.body, { childList: true, subtree: true });
+      new MutationObserver(function () { queueEnsure(); enhanceContent(); })
+        .observe(document.body, { childList: true, subtree: true });
     })
     .catch(function (err) {
       document.getElementById('docute').innerHTML =
