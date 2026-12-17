@@ -216,6 +216,14 @@
         "children": [
           {
             "type": "article",
+            "name": "狗狗侍奉计划50条",
+            "path": "posts/05-调教任务/狗狗侍奉计划50条.md",
+            "route": "/posts/05-调教任务/狗狗侍奉计划50条",
+            "title": "狗狗侍奉计划50条",
+            "date": "2026-12-17"
+          },
+          {
+            "type": "article",
             "name": "跪姿仰头候令40分钟计划25条",
             "path": "posts/05-调教任务/跪姿仰头候令40分钟计划25条.md",
             "route": "/posts/05-调教任务/跪姿仰头候令40分钟计划25条",
@@ -408,6 +416,14 @@
         "hasIndex": true,
         "title": "AI提示词",
         "children": [
+          {
+            "type": "article",
+            "name": "口罩魔力GrokImagine提示词",
+            "path": "posts/06-AI提示词/口罩魔力GrokImagine提示词.md",
+            "route": "/posts/06-AI提示词/口罩魔力GrokImagine提示词",
+            "title": "口罩魔力GrokImagine提示词",
+            "date": "2026-12-17"
+          },
           {
             "type": "article",
             "name": "对镜手机随手拍日常写真提示词",
