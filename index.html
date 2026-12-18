@@ -420,6 +420,28 @@
     .page-content { animation: none; }
     .tree-toggle img { transition: none; }
   }
+
+  /* 正文原图点开看大图（细则图在手机上缩到正文宽度字太小） */
+  .page-content img:not(.tree-icon) { cursor: zoom-in; }
+  .img-lightbox {
+    position: fixed; inset: 0; z-index: 999;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(20, 20, 19, 0.88); cursor: zoom-out;
+  }
+  .img-lightbox img { max-width: 96vw; max-height: 96vh; object-fit: contain; }
+
+  /* 代码块一键复制（AI提示词整段拿走） */
+  .code-wrap { position: relative; }
+  .page-content .pre-wrapper[data-lang]:not([data-lang=""]) .code-copy-btn { right: 64px; }
+  .code-copy-btn {
+    position: absolute; top: 8px; right: 8px; z-index: 3;
+    padding: 2px 10px; font-size: 12px; line-height: 1.6;
+    color: var(--color-text-secondary);
+    background: var(--color-bg-overlay);
+    border: 1px solid var(--color-border-default); border-radius: 6px;
+    cursor: pointer;
+  }
+  .code-copy-btn:hover { color: var(--color-accent-warm); }
 </style>
 </head>
 <body>
@@ -752,7 +774,46 @@
     requestAnimationFrame(function () { ensureQueued = false; ensureArticleList(); });
   }
 
-  /* ---------- 正文增强：外链新窗口 + 图片懒加载 ---------- */
+  /* ---------- 正文增强：外链新窗口 + 图片懒加载 + 原图点开大图 + 代码块复制 ---------- */
+  function openLightbox(src, alt) {
+    var box = document.createElement('div');
+    box.className = 'img-lightbox';
+    var big = document.createElement('img');
+    big.src = src;
+    big.alt = alt || '';
+    box.appendChild(big);
+    function close() {
+      box.remove();
+      document.body.style.overflow = '';
+      document.removeEventListener('keydown', onKey);
+    }
+    function onKey(e) { if (e.key === 'Escape') close(); }
+    box.addEventListener('click', close);
+    document.addEventListener('keydown', onKey);
+    document.body.style.overflow = 'hidden';
+    document.body.appendChild(box);
+  }
+
+  function copyText(text, btn) {
+    function done() {
+      btn.textContent = '已复制';
+      setTimeout(function () { btn.textContent = '复制'; }, 1500);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { fallback(); });
+    } else { fallback(); }
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) {}
+      ta.remove();
+    }
+  }
+
   function enhanceContent() {
     var content = document.querySelector('.page-content');
     if (!content) return;
@@ -765,6 +826,31 @@
     Array.prototype.forEach.call(content.querySelectorAll('img'), function (img) {
       img.loading = 'lazy';
       img.decoding = 'async';
+      if (!img.classList.contains('tree-icon') && !img.dataset.zoomBound) {
+        img.dataset.zoomBound = '1';
+        img.addEventListener('click', function () { openLightbox(img.src, img.alt); });
+      }
+    });
+    Array.prototype.forEach.call(content.querySelectorAll('pre'), function (pre) {
+      if (pre.dataset.copyBound || !pre.parentNode) return;
+      pre.dataset.copyBound = '1';
+      // Docute 已给 pre 套了 .pre-wrapper（position:relative），直接挂按钮上去；没有才自套一层
+      var wrap = pre.parentNode;
+      if (!wrap.classList || !wrap.classList.contains('pre-wrapper')) {
+        wrap = document.createElement('div');
+        wrap.className = 'code-wrap';
+        pre.parentNode.insertBefore(wrap, pre);
+        wrap.appendChild(pre);
+      }
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'code-copy-btn';
+      btn.textContent = '复制';
+      btn.addEventListener('click', function () {
+        var code = pre.querySelector('code');
+        copyText(code ? code.innerText : pre.innerText, btn);
+      });
+      wrap.appendChild(btn);
     });
   }
 
