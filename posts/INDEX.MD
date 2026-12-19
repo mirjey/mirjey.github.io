@@ -10,14 +10,9 @@
 
 ## 找到组织
 
-更新推送与日常交流都在下面这三个地方，欢迎加入：
+日常交流都在下面这两个地方，欢迎加入：
 
 <div class="link-cards">
-  <a class="link-card" href="https://t.me/tougao1of5" target="_blank" rel="noopener">
-    <img src="/icons/telegram.svg" alt="Telegram">
-    <span class="lc-main">Telegram 频道</span>
-    <span class="lc-sub">更新推送，第一时间上新</span>
-  </a>
   <a class="link-card" href="https://t.me/chat5of5" target="_blank" rel="noopener">
     <img src="/icons/telegram.svg" alt="Telegram">
     <span class="lc-main">Telegram 交流群</span>
