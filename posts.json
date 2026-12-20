@@ -826,6 +826,14 @@
         "children": [
           {
             "type": "article",
+            "name": "单图驱动角色视觉档案生成系统提示词",
+            "path": "posts/06-AI提示词/单图驱动角色视觉档案生成系统提示词.md",
+            "route": "/posts/06-AI提示词/单图驱动角色视觉档案生成系统提示词",
+            "title": "单图驱动角色视觉档案生成系统提示词",
+            "date": "2026-12-20"
+          },
+          {
+            "type": "article",
             "name": "口罩魔力GrokImagine提示词",
             "path": "posts/06-AI提示词/口罩魔力GrokImagine提示词.md",
             "route": "/posts/06-AI提示词/口罩魔力GrokImagine提示词",
