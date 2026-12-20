@@ -442,6 +442,29 @@
     cursor: pointer;
   }
   .code-copy-btn:hover { color: var(--color-accent-warm); }
+
+  /* 文章底部上下篇（顺文件夹列表顺序：上一篇=列表上一条，下一篇=列表下一条） */
+  .article-nav {
+    display: flex; gap: 12px;
+    margin-top: 2.5rem; padding-top: 1.25rem;
+    border-top: 1px solid var(--color-border-default);
+  }
+  .article-nav a {
+    flex: 1; min-width: 0;
+    padding: 10px 14px;
+    background: var(--color-bg-raised);
+    border: 1px solid var(--color-border-default); border-radius: 8px;
+    color: var(--color-text-primary); text-decoration: none;
+    font-size: 14px; line-height: 1.5; overflow-wrap: break-word;
+  }
+  .article-nav a:hover { border-color: var(--color-accent-orange); color: var(--color-text-link); }
+  .article-nav .an-label { display: block; font-size: 12px; color: var(--color-text-secondary); margin-bottom: 2px; }
+  .article-nav .an-next { text-align: right; }
+  .article-nav .an-empty { flex: 1; }
+  @media (max-width: 640px) {
+    .article-nav { flex-direction: column; }
+    .article-nav .an-empty { display: none; }
+  }
 </style>
 </head>
 <body>
@@ -677,12 +700,40 @@
   var PAGE_SIZE = 20;
   var folderByRoute = {};
   var pageState = {}; // route -> 当前页码
+  var articleNav = {}; // 文章 route -> {prev, next}，顺文件夹列表顺序（修改时间倒序）
 
   function indexFolders(node) {
     if (node.type === 'folder') {
       folderByRoute[node.route] = node;
+      var articles = (node.children || []).filter(function (c) { return c.type === 'article'; });
+      articles.forEach(function (a, i) {
+        articleNav[a.route] = { prev: articles[i - 1] || null, next: articles[i + 1] || null };
+      });
       (node.children || []).forEach(indexFolders);
     }
+  }
+
+  /* ---------- 文章页底部：上一篇 / 下一篇（同分区内顺列表顺序） ---------- */
+  function ensurePrevNext() {
+    var content = document.querySelector('.page-content');
+    if (!content) return;
+    var route = currentRoute();
+    var nav = articleNav[route];
+    var existing = content.querySelector('.article-nav');
+    if (!nav || (!nav.prev && !nav.next)) { if (existing) existing.remove(); return; }
+    if (existing && existing.dataset.route === route) return;
+    if (existing) existing.remove();
+    var box = document.createElement('nav');
+    box.className = 'article-nav';
+    box.dataset.route = route;
+    box.innerHTML =
+      (nav.prev
+        ? '<a class="an-prev" href="#' + nav.prev.route + '"><span class="an-label">‹ 上一篇</span>' + escapeHtml(nav.prev.title) + '</a>'
+        : '<span class="an-empty"></span>') +
+      (nav.next
+        ? '<a class="an-next" href="#' + nav.next.route + '"><span class="an-label">下一篇 ›</span>' + escapeHtml(nav.next.title) + '</a>'
+        : '<span class="an-empty"></span>');
+    content.appendChild(box);
   }
 
   function pageNumbers(current, total) {
@@ -770,7 +821,7 @@
   function queueEnsure() {
     if (ensureQueued) return;
     ensureQueued = true;
-    requestAnimationFrame(function () { ensureQueued = false; ensureArticleList(); });
+    requestAnimationFrame(function () { ensureQueued = false; ensureArticleList(); ensurePrevNext(); });
   }
 
   /* ---------- 正文增强：外链新窗口 + 图片懒加载 + 原图点开大图 + 代码块复制 ---------- */
