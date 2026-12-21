@@ -461,6 +461,18 @@
   .article-nav .an-label { display: block; font-size: 12px; color: var(--color-text-secondary); margin-bottom: 2px; }
   .article-nav .an-next { text-align: right; }
   .article-nav .an-empty { flex: 1; }
+
+  /* 首页随机一篇 */
+  .random-article {
+    display: flex; align-items: center; gap: 14px; width: 100%;
+    margin: 1.25rem 0 0.5rem; padding: 14px 16px; text-align: left;
+    background: var(--color-bg-raised); border: 1px solid var(--color-border-default);
+    border-radius: 12px; cursor: pointer; font: inherit; color: var(--color-text-primary);
+  }
+  .random-article:hover { border-color: var(--color-accent-orange); }
+  .random-article .ra-icon { font-size: 24px; line-height: 1; }
+  .random-article .ra-main { display: block; font-weight: 600; font-size: 16px; }
+  .random-article .ra-sub { display: block; font-size: 13px; color: var(--color-text-secondary); margin-top: 2px; }
   @media (max-width: 640px) {
     .article-nav { flex-direction: column; }
     .article-nav .an-empty { display: none; }
@@ -701,11 +713,13 @@
   var folderByRoute = {};
   var pageState = {}; // route -> 当前页码
   var articleNav = {}; // 文章 route -> {prev, next}，顺文件夹列表顺序（修改时间倒序）
+  var allArticles = []; // 全站文章池，首页「随机一篇」用
 
   function indexFolders(node) {
     if (node.type === 'folder') {
       folderByRoute[node.route] = node;
       var articles = (node.children || []).filter(function (c) { return c.type === 'article'; });
+      articles.forEach(function (a) { allArticles.push(a); });
       articles.forEach(function (a, i) {
         articleNav[a.route] = { prev: articles[i - 1] || null, next: articles[i + 1] || null };
       });
@@ -734,6 +748,29 @@
         ? '<a class="an-next" href="#' + nav.next.route + '"><span class="an-label">下一篇 ›</span>' + escapeHtml(nav.next.title) + '</a>'
         : '<span class="an-empty"></span>');
     content.appendChild(box);
+  }
+
+
+  /* ---------- 首页：随机一篇（从全站文章池抽） ---------- */
+  function ensureRandomArticle() {
+    var content = document.querySelector('.page-content');
+    if (!content) return;
+    var existing = content.querySelector('.random-article');
+    if (currentRoute() !== '/' || !allArticles.length) { if (existing) existing.remove(); return; }
+    if (existing) return;
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'random-article';
+    btn.innerHTML = '<span class="ra-icon">🎲</span><span><span class="ra-main">随机一篇</span>' +
+      '<span class="ra-sub">不知道看什么？从全站 ' + allArticles.length + ' 篇里随手翻一篇</span></span>';
+    btn.addEventListener('click', function () {
+      var pick = allArticles[Math.floor(Math.random() * allArticles.length)];
+      location.hash = '#' + pick.route;
+    });
+    var heads = content.querySelectorAll('h2');
+    var anchor = null;
+    Array.prototype.forEach.call(heads, function (h) { if (h.textContent.trim() === '找到组织') anchor = h; });
+    if (anchor) content.insertBefore(btn, anchor); else content.appendChild(btn);
   }
 
   function pageNumbers(current, total) {
@@ -821,7 +858,7 @@
   function queueEnsure() {
     if (ensureQueued) return;
     ensureQueued = true;
-    requestAnimationFrame(function () { ensureQueued = false; ensureArticleList(); ensurePrevNext(); });
+    requestAnimationFrame(function () { ensureQueued = false; ensureArticleList(); ensurePrevNext(); ensureRandomArticle(); });
   }
 
   /* ---------- 正文增强：外链新窗口 + 图片懒加载 + 原图点开大图 + 代码块复制 ---------- */
