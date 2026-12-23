@@ -842,6 +842,14 @@
         "children": [
           {
             "type": "article",
+            "name": "角色足部展示生成提示词（ANIME横图16比9）",
+            "path": "posts/06-AI提示词/角色足部展示生成提示词（ANIME横图16比9）.md",
+            "route": "/posts/06-AI提示词/角色足部展示生成提示词（ANIME横图16比9）",
+            "title": "角色足部展示生成提示词（ANIME横图16比9）",
+            "date": "2026-12-23"
+          },
+          {
+            "type": "article",
             "name": "服装提取与情趣版设计图版面模板",
             "path": "posts/06-AI提示词/服装提取与情趣版设计图版面模板.md",
             "route": "/posts/06-AI提示词/服装提取与情趣版设计图版面模板",
