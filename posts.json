@@ -842,6 +842,22 @@
         "children": [
           {
             "type": "article",
+            "name": "图片人物转真实女性Coser提示词",
+            "path": "posts/06-AI提示词/图片人物转真实女性Coser提示词.md",
+            "route": "/posts/06-AI提示词/图片人物转真实女性Coser提示词",
+            "title": "图片人物转真实女性Coser提示词",
+            "date": "2026-12-23"
+          },
+          {
+            "type": "article",
+            "name": "触摸身体不同部位的反应九宫格漫画提示词",
+            "path": "posts/06-AI提示词/触摸身体不同部位的反应九宫格漫画提示词.md",
+            "route": "/posts/06-AI提示词/触摸身体不同部位的反应九宫格漫画提示词",
+            "title": "触摸身体不同部位的反应九宫格漫画提示词",
+            "date": "2026-12-23"
+          },
+          {
+            "type": "article",
             "name": "角色足部展示生成提示词（ANIME横图16比9）",
             "path": "posts/06-AI提示词/角色足部展示生成提示词（ANIME横图16比9）.md",
             "route": "/posts/06-AI提示词/角色足部展示生成提示词（ANIME横图16比9）",
@@ -850,10 +866,234 @@
           },
           {
             "type": "article",
+            "name": "COSER转真实人像摄影提示词",
+            "path": "posts/06-AI提示词/COSER转真实人像摄影提示词.md",
+            "route": "/posts/06-AI提示词/COSER转真实人像摄影提示词",
+            "title": "COSER转真实人像摄影提示词",
+            "date": "2026-12-23"
+          },
+          {
+            "type": "article",
+            "name": "双人亲密场景生成提示词",
+            "path": "posts/06-AI提示词/双人亲密场景生成提示词.md",
+            "route": "/posts/06-AI提示词/双人亲密场景生成提示词",
+            "title": "双人亲密场景生成提示词",
+            "date": "2026-12-23"
+          },
+          {
+            "type": "article",
+            "name": "三联幅meme女孩表情升级提示词",
+            "path": "posts/06-AI提示词/三联幅meme女孩表情升级提示词.md",
+            "route": "/posts/06-AI提示词/三联幅meme女孩表情升级提示词",
+            "title": "三联幅meme女孩表情升级提示词",
+            "date": "2026-12-23"
+          },
+          {
+            "type": "article",
+            "name": "写真角色快递箱摆拍提示词",
+            "path": "posts/06-AI提示词/写真角色快递箱摆拍提示词.md",
+            "route": "/posts/06-AI提示词/写真角色快递箱摆拍提示词",
+            "title": "写真角色快递箱摆拍提示词",
+            "date": "2026-12-23"
+          },
+          {
+            "type": "article",
+            "name": "健身房喝水提示词",
+            "path": "posts/06-AI提示词/健身房喝水提示词.md",
+            "route": "/posts/06-AI提示词/健身房喝水提示词",
+            "title": "健身房喝水提示词",
+            "date": "2026-12-23"
+          },
+          {
+            "type": "article",
+            "name": "写实Cosplay角色设定图提示词",
+            "path": "posts/06-AI提示词/写实Cosplay角色设定图提示词.md",
+            "route": "/posts/06-AI提示词/写实Cosplay角色设定图提示词",
+            "title": "写实Cosplay角色设定图提示词",
+            "date": "2026-12-23"
+          },
+          {
+            "type": "article",
+            "name": "女性费洛蒙提示词",
+            "path": "posts/06-AI提示词/女性费洛蒙提示词.md",
+            "route": "/posts/06-AI提示词/女性费洛蒙提示词",
+            "title": "女性费洛蒙提示词",
+            "date": "2026-12-23"
+          },
+          {
+            "type": "article",
+            "name": "包裹快递提示词",
+            "path": "posts/06-AI提示词/包裹快递提示词.md",
+            "route": "/posts/06-AI提示词/包裹快递提示词",
+            "title": "包裹快递提示词",
+            "date": "2026-12-23"
+          },
+          {
+            "type": "article",
+            "name": "Girl提示词",
+            "path": "posts/06-AI提示词/Girl提示词.md",
+            "route": "/posts/06-AI提示词/Girl提示词",
+            "title": "Girl提示词",
+            "date": "2026-12-23"
+          },
+          {
+            "type": "article",
+            "name": "登山照提示词",
+            "path": "posts/06-AI提示词/登山照提示词.md",
+            "route": "/posts/06-AI提示词/登山照提示词",
+            "title": "登山照提示词",
+            "date": "2026-12-23"
+          },
+          {
+            "type": "article",
+            "name": "生成人物NSFW素体设计图提示词",
+            "path": "posts/06-AI提示词/生成人物NSFW素体设计图提示词.md",
+            "route": "/posts/06-AI提示词/生成人物NSFW素体设计图提示词",
+            "title": "生成人物NSFW素体设计图提示词",
+            "date": "2026-12-23"
+          },
+          {
+            "type": "article",
+            "name": "东京街头提示词",
+            "path": "posts/06-AI提示词/东京街头提示词.md",
+            "route": "/posts/06-AI提示词/东京街头提示词",
+            "title": "东京街头提示词",
+            "date": "2026-12-23"
+          },
+          {
+            "type": "article",
+            "name": "超现实主义哥特兔子工作室肖像提示词",
+            "path": "posts/06-AI提示词/超现实主义哥特兔子工作室肖像提示词.md",
+            "route": "/posts/06-AI提示词/超现实主义哥特兔子工作室肖像提示词",
+            "title": "超现实主义哥特兔子工作室肖像提示词",
+            "date": "2026-12-23"
+          },
+          {
+            "type": "article",
             "name": "服装提取与情趣版设计图版面模板",
             "path": "posts/06-AI提示词/服装提取与情趣版设计图版面模板.md",
             "route": "/posts/06-AI提示词/服装提取与情趣版设计图版面模板",
             "title": "服装提取与情趣版设计图版面模板",
+            "date": "2026-12-23"
+          },
+          {
+            "type": "article",
+            "name": "角色NSFW细节解构提示词",
+            "path": "posts/06-AI提示词/角色NSFW细节解构提示词.md",
+            "route": "/posts/06-AI提示词/角色NSFW细节解构提示词",
+            "title": "角色NSFW细节解构提示词",
+            "date": "2026-12-23"
+          },
+          {
+            "type": "article",
+            "name": "奇怪角度提示词",
+            "path": "posts/06-AI提示词/奇怪角度提示词.md",
+            "route": "/posts/06-AI提示词/奇怪角度提示词",
+            "title": "奇怪角度提示词",
+            "date": "2026-12-23"
+          },
+          {
+            "type": "article",
+            "name": "磨砂厕所提示词",
+            "path": "posts/06-AI提示词/磨砂厕所提示词.md",
+            "route": "/posts/06-AI提示词/磨砂厕所提示词",
+            "title": "磨砂厕所提示词",
+            "date": "2026-12-23"
+          },
+          {
+            "type": "article",
+            "name": "宫殿跪地提示词",
+            "path": "posts/06-AI提示词/宫殿跪地提示词.md",
+            "route": "/posts/06-AI提示词/宫殿跪地提示词",
+            "title": "宫殿跪地提示词",
+            "date": "2026-12-23"
+          },
+          {
+            "type": "article",
+            "name": "古风拍摄提示词",
+            "path": "posts/06-AI提示词/古风拍摄提示词.md",
+            "route": "/posts/06-AI提示词/古风拍摄提示词",
+            "title": "古风拍摄提示词",
+            "date": "2026-12-23"
+          },
+          {
+            "type": "article",
+            "name": "穿搭拆分提示词",
+            "path": "posts/06-AI提示词/穿搭拆分提示词.md",
+            "route": "/posts/06-AI提示词/穿搭拆分提示词",
+            "title": "穿搭拆分提示词",
+            "date": "2026-12-23"
+          },
+          {
+            "type": "article",
+            "name": "出浴提示词",
+            "path": "posts/06-AI提示词/出浴提示词.md",
+            "route": "/posts/06-AI提示词/出浴提示词",
+            "title": "出浴提示词",
+            "date": "2026-12-23"
+          },
+          {
+            "type": "article",
+            "name": "写实风高叉紧身衣美女提示词",
+            "path": "posts/06-AI提示词/写实风高叉紧身衣美女提示词.md",
+            "route": "/posts/06-AI提示词/写实风高叉紧身衣美女提示词",
+            "title": "写实风高叉紧身衣美女提示词",
+            "date": "2026-12-23"
+          },
+          {
+            "type": "article",
+            "name": "NSFW-透明比基尼提示词",
+            "path": "posts/06-AI提示词/NSFW-透明比基尼提示词.md",
+            "route": "/posts/06-AI提示词/NSFW-透明比基尼提示词",
+            "title": "NSFW-透明比基尼提示词",
+            "date": "2026-12-23"
+          },
+          {
+            "type": "article",
+            "name": "NSFW-枕头遮挡提示词",
+            "path": "posts/06-AI提示词/NSFW-枕头遮挡提示词.md",
+            "route": "/posts/06-AI提示词/NSFW-枕头遮挡提示词",
+            "title": "NSFW-枕头遮挡提示词",
+            "date": "2026-12-23"
+          },
+          {
+            "type": "article",
+            "name": "NSFW-隐秘小便提示词",
+            "path": "posts/06-AI提示词/NSFW-隐秘小便提示词.md",
+            "route": "/posts/06-AI提示词/NSFW-隐秘小便提示词",
+            "title": "NSFW-隐秘小便提示词",
+            "date": "2026-12-23"
+          },
+          {
+            "type": "article",
+            "name": "人体科普图提示词",
+            "path": "posts/06-AI提示词/人体科普图提示词.md",
+            "route": "/posts/06-AI提示词/人体科普图提示词",
+            "title": "人体科普图提示词",
+            "date": "2026-12-23"
+          },
+          {
+            "type": "article",
+            "name": "18-22岁亚洲女生提示词",
+            "path": "posts/06-AI提示词/18-22岁亚洲女生提示词.md",
+            "route": "/posts/06-AI提示词/18-22岁亚洲女生提示词",
+            "title": "18-22岁亚洲女生提示词",
+            "date": "2026-12-23"
+          },
+          {
+            "type": "article",
+            "name": "堕落过程提示词",
+            "path": "posts/06-AI提示词/堕落过程提示词.md",
+            "route": "/posts/06-AI提示词/堕落过程提示词",
+            "title": "堕落过程提示词",
+            "date": "2026-12-23"
+          },
+          {
+            "type": "article",
+            "name": "破烂护士服提示词",
+            "path": "posts/06-AI提示词/破烂护士服提示词.md",
+            "route": "/posts/06-AI提示词/破烂护士服提示词",
+            "title": "破烂护士服提示词",
             "date": "2026-12-23"
           },
           {
