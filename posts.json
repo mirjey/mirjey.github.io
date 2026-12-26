@@ -60,6 +60,14 @@
         "children": [
           {
             "type": "article",
+            "name": "男S该如何获得女M的好感",
+            "path": "posts/02-理论教程/男S该如何获得女M的好感.md",
+            "route": "/posts/02-理论教程/男S该如何获得女M的好感",
+            "title": "男S该如何获得女M的好感",
+            "date": "2026-12-26"
+          },
+          {
+            "type": "article",
             "name": "性张力快速提升的八个理解",
             "path": "posts/02-理论教程/性张力快速提升的八个理解.md",
             "route": "/posts/02-理论教程/性张力快速提升的八个理解",
