@@ -850,6 +850,14 @@
         "children": [
           {
             "type": "article",
+            "name": "涩涩版人物拆解设定图提示词（NanobananaPro）",
+            "path": "posts/06-AI提示词/涩涩版人物拆解设定图提示词（NanobananaPro）.md",
+            "route": "/posts/06-AI提示词/涩涩版人物拆解设定图提示词（NanobananaPro）",
+            "title": "涩涩版人物拆解设定图提示词（NanobananaPro）",
+            "date": "2026-12-26"
+          },
+          {
+            "type": "article",
             "name": "别再给Muse找破甲词了：15句大白话调顺出图存成Skill复用",
             "path": "posts/06-AI提示词/别再给Muse找破甲词了：15句大白话调顺出图存成Skill复用.md",
             "route": "/posts/06-AI提示词/别再给Muse找破甲词了：15句大白话调顺出图存成Skill复用",
