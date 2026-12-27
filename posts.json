@@ -60,6 +60,14 @@
         "children": [
           {
             "type": "article",
+            "name": "约炮完全指南2.0",
+            "path": "posts/02-理论教程/约炮完全指南2.0.md",
+            "route": "/posts/02-理论教程/约炮完全指南2.0",
+            "title": "约炮完全指南2.0",
+            "date": "2026-12-27"
+          },
+          {
+            "type": "article",
             "name": "男S该如何获得女M的好感",
             "path": "posts/02-理论教程/男S该如何获得女M的好感.md",
             "route": "/posts/02-理论教程/男S该如何获得女M的好感",
