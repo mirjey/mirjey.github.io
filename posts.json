@@ -60,6 +60,102 @@
         "children": [
           {
             "type": "article",
+            "name": "短期关系展示面搭建指南",
+            "path": "posts/02-理论教程/短期关系展示面搭建指南.md",
+            "route": "/posts/02-理论教程/短期关系展示面搭建指南",
+            "title": "短期关系展示面搭建指南",
+            "date": "2026-12-27"
+          },
+          {
+            "type": "article",
+            "name": "关系推进完全指南",
+            "path": "posts/02-理论教程/关系推进完全指南.md",
+            "route": "/posts/02-理论教程/关系推进完全指南",
+            "title": "关系推进完全指南",
+            "date": "2026-12-27"
+          },
+          {
+            "type": "article",
+            "name": "聊天回复完全指南",
+            "path": "posts/02-理论教程/聊天回复完全指南.md",
+            "route": "/posts/02-理论教程/聊天回复完全指南",
+            "title": "聊天回复完全指南",
+            "date": "2026-12-27"
+          },
+          {
+            "type": "article",
+            "name": "暧昧信号识别指南",
+            "path": "posts/02-理论教程/暧昧信号识别指南.md",
+            "route": "/posts/02-理论教程/暧昧信号识别指南",
+            "title": "暧昧信号识别指南",
+            "date": "2026-12-27"
+          },
+          {
+            "type": "article",
+            "name": "男性性张力完全指南",
+            "path": "posts/02-理论教程/男性性张力完全指南.md",
+            "route": "/posts/02-理论教程/男性性张力完全指南",
+            "title": "男性性张力完全指南",
+            "date": "2026-12-27"
+          },
+          {
+            "type": "article",
+            "name": "旅游出差约炮指南",
+            "path": "posts/02-理论教程/旅游出差约炮指南.md",
+            "route": "/posts/02-理论教程/旅游出差约炮指南",
+            "title": "旅游出差约炮指南",
+            "date": "2026-12-27"
+          },
+          {
+            "type": "article",
+            "name": "屌丝约会指南",
+            "path": "posts/02-理论教程/屌丝约会指南.md",
+            "route": "/posts/02-理论教程/屌丝约会指南",
+            "title": "屌丝约会指南",
+            "date": "2026-12-27"
+          },
+          {
+            "type": "article",
+            "name": "搭讪完全指南",
+            "path": "posts/02-理论教程/搭讪完全指南.md",
+            "route": "/posts/02-理论教程/搭讪完全指南",
+            "title": "搭讪完全指南",
+            "date": "2026-12-27"
+          },
+          {
+            "type": "article",
+            "name": "高潮潮喷指南",
+            "path": "posts/02-理论教程/高潮潮喷指南.md",
+            "route": "/posts/02-理论教程/高潮潮喷指南",
+            "title": "高潮潮喷指南",
+            "date": "2026-12-27"
+          },
+          {
+            "type": "article",
+            "name": "校园恋爱完全指南",
+            "path": "posts/02-理论教程/校园恋爱完全指南.md",
+            "route": "/posts/02-理论教程/校园恋爱完全指南",
+            "title": "校园恋爱完全指南",
+            "date": "2026-12-27"
+          },
+          {
+            "type": "article",
+            "name": "外国女生约会手册",
+            "path": "posts/02-理论教程/外国女生约会手册.md",
+            "route": "/posts/02-理论教程/外国女生约会手册",
+            "title": "外国女生约会手册",
+            "date": "2026-12-27"
+          },
+          {
+            "type": "article",
+            "name": "DirtyTalk指南",
+            "path": "posts/02-理论教程/DirtyTalk指南.md",
+            "route": "/posts/02-理论教程/DirtyTalk指南",
+            "title": "DirtyTalk指南",
+            "date": "2026-12-27"
+          },
+          {
+            "type": "article",
             "name": "偷情（借助AI）完全指南",
             "path": "posts/02-理论教程/偷情（借助AI）完全指南.md",
             "route": "/posts/02-理论教程/偷情（借助AI）完全指南",
