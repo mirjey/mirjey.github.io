@@ -5,7 +5,14 @@
   <link href="https://mirjey.github.io/feed.xml" rel="self"/>
   <link href="https://mirjey.github.io/"/>
   <id>https://mirjey.github.io/</id>
-  <updated>2026-12-26T13:41:17Z</updated>
+  <updated>2026-12-27T00:05:14Z</updated>
+  <entry>
+    <title>手办化提示词模板两版（桌面场景与展示柜场景）</title>
+    <link href="https://mirjey.github.io/#/posts/06-AI%E6%8F%90%E7%A4%BA%E8%AF%8D/%E6%89%8B%E5%8A%9E%E5%8C%96%E6%8F%90%E7%A4%BA%E8%AF%8D%E6%A8%A1%E6%9D%BF%E4%B8%A4%E7%89%88%EF%BC%88%E6%A1%8C%E9%9D%A2%E5%9C%BA%E6%99%AF%E4%B8%8E%E5%B1%95%E7%A4%BA%E6%9F%9C%E5%9C%BA%E6%99%AF%EF%BC%89"/>
+    <id>https://mirjey.github.io/#/posts/06-AI%E6%8F%90%E7%A4%BA%E8%AF%8D/%E6%89%8B%E5%8A%9E%E5%8C%96%E6%8F%90%E7%A4%BA%E8%AF%8D%E6%A8%A1%E6%9D%BF%E4%B8%A4%E7%89%88%EF%BC%88%E6%A1%8C%E9%9D%A2%E5%9C%BA%E6%99%AF%E4%B8%8E%E5%B1%95%E7%A4%BA%E6%9F%9C%E5%9C%BA%E6%99%AF%EF%BC%89</id>
+    <updated>2026-12-27T00:05:14Z</updated>
+    <summary>以下提供两个版本的提示词模板，你可以直接复制使用，也可根据需求自行调整： 桌面场景版 这个提示词会生成一个放在书桌场景中的手办，涵盖电脑建模屏幕和包装盒等元素，场景感十足。 展示柜场景版 这个提示词专注于手办本身的细节和收藏感，会生成一个置于展示柜中的手办，强调摄影级的质感、景深和光影效果。</summary>
+  </entry>
   <entry>
     <title>男S该如何获得女M的好感</title>
     <link href="https://mirjey.github.io/#/posts/02-%E7%90%86%E8%AE%BA%E6%95%99%E7%A8%8B/%E7%94%B7S%E8%AF%A5%E5%A6%82%E4%BD%95%E8%8E%B7%E5%BE%97%E5%A5%B3M%E7%9A%84%E5%A5%BD%E6%84%9F"/>
@@ -137,13 +144,6 @@
     <link href="https://mirjey.github.io/#/posts/06-AI%E6%8F%90%E7%A4%BA%E8%AF%8D/COSER%E8%BD%AC%E7%9C%9F%E5%AE%9E%E4%BA%BA%E5%83%8F%E6%91%84%E5%BD%B1%E6%8F%90%E7%A4%BA%E8%AF%8D"/>
     <id>https://mirjey.github.io/#/posts/06-AI%E6%8F%90%E7%A4%BA%E8%AF%8D/COSER%E8%BD%AC%E7%9C%9F%E5%AE%9E%E4%BA%BA%E5%83%8F%E6%91%84%E5%BD%B1%E6%8F%90%E7%A4%BA%E8%AF%8D</id>
     <updated>2026-12-23T10:24:48Z</updated>
-    <summary>提示词 参考图 --- 出处：Banana Prompt Quicker 画廊（NSFW 分类），作者 Unknown 画廊链接：https://glidea.github.io/banana-prompt-quicker/ gallery 本站转载仅作分享，版权归原作者所有</summary>
-  </entry>
-  <entry>
-    <title>双人亲密场景生成提示词</title>
-    <link href="https://mirjey.github.io/#/posts/06-AI%E6%8F%90%E7%A4%BA%E8%AF%8D/%E5%8F%8C%E4%BA%BA%E4%BA%B2%E5%AF%86%E5%9C%BA%E6%99%AF%E7%94%9F%E6%88%90%E6%8F%90%E7%A4%BA%E8%AF%8D"/>
-    <id>https://mirjey.github.io/#/posts/06-AI%E6%8F%90%E7%A4%BA%E8%AF%8D/%E5%8F%8C%E4%BA%BA%E4%BA%B2%E5%AF%86%E5%9C%BA%E6%99%AF%E7%94%9F%E6%88%90%E6%8F%90%E7%A4%BA%E8%AF%8D</id>
-    <updated>2026-12-23T10:23:48Z</updated>
     <summary>提示词 参考图 --- 出处：Banana Prompt Quicker 画廊（NSFW 分类），作者 Unknown 画廊链接：https://glidea.github.io/banana-prompt-quicker/ gallery 本站转载仅作分享，版权归原作者所有</summary>
   </entry>
 </feed>
