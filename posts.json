@@ -938,6 +938,14 @@
         "children": [
           {
             "type": "article",
+            "name": "手办化提示词模板两版（桌面场景与展示柜场景）",
+            "path": "posts/06-AI提示词/手办化提示词模板两版（桌面场景与展示柜场景）.md",
+            "route": "/posts/06-AI提示词/手办化提示词模板两版（桌面场景与展示柜场景）",
+            "title": "手办化提示词模板两版（桌面场景与展示柜场景）",
+            "date": "2026-12-27"
+          },
+          {
+            "type": "article",
             "name": "涩涩版人物拆解设定图提示词（NanobananaPro）",
             "path": "posts/06-AI提示词/涩涩版人物拆解设定图提示词（NanobananaPro）.md",
             "route": "/posts/06-AI提示词/涩涩版人物拆解设定图提示词（NanobananaPro）",
