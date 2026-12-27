@@ -18,6 +18,7 @@ import datetime
 import json
 import os
 import re
+import subprocess
 import sys
 from xml.sax.saxutils import escape as xml_escape
 from urllib.parse import quote
@@ -36,6 +37,29 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 POSTS_DIR = os.path.join(ROOT, "posts")
 GEN_NOTE = "<!-- 此文件由 build_index.py 自动生成，请勿手动编辑 -->\n\n"
 MAX_TEXT = 20000
+
+
+USE_GIT_TIME = os.environ.get("BUILD_INDEX_GIT_TIME") == "1"
+_git_time_cache = {}
+
+
+def file_time(full, relpath):
+    """文章时间：本地默认用文件修改时间；GitHub Actions 里设 BUILD_INDEX_GIT_TIME=1，
+    改用该文件最后一次 git 提交时间（checkout 后文件时间全是拉取时刻，不能用）。"""
+    if USE_GIT_TIME:
+        if relpath not in _git_time_cache:
+            try:
+                out = subprocess.run(
+                    ["git", "log", "-1", "--format=%ct", "--", relpath],
+                    cwd=ROOT, capture_output=True, text=True, timeout=30,
+                ).stdout.strip()
+                _git_time_cache[relpath] = float(out) if out else None
+            except Exception:
+                _git_time_cache[relpath] = None
+        if _git_time_cache[relpath]:
+            return _git_time_cache[relpath]
+    return os.path.getmtime(full)
+
 
 search_index = []
 all_articles = []
@@ -147,7 +171,7 @@ def scan(dirpath, rel, section=None):
             base = re.sub(r"\.md$", "", name, flags=re.I)
             title = first_heading(text) or base
             route = "/" + rel + "/" + base
-            mtime = os.path.getmtime(full)
+            mtime = file_time(full, rel + "/" + name)
             articles.append(
                 (
                     mtime,
@@ -165,7 +189,7 @@ def scan(dirpath, rel, section=None):
                 {
                     "title": title,
                     "route": route,
-                    "mtime": os.path.getmtime(full),
+                    "mtime": mtime,
                     "section_key": rel.split("/")[1] if rel != "posts" else None,
                     "summary": strip_md(text).removeprefix(title).strip()[:200],
                 }
