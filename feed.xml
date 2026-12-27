@@ -5,7 +5,14 @@
   <link href="https://mirjey.github.io/feed.xml" rel="self"/>
   <link href="https://mirjey.github.io/"/>
   <id>https://mirjey.github.io/</id>
-  <updated>2026-12-27T03:20:27Z</updated>
+  <updated>2026-12-27T03:39:35Z</updated>
+  <entry>
+    <title>免费无时限小机器UppcoderSpark领取方法</title>
+    <link href="https://mirjey.github.io/#/posts/04-%E7%BD%91%E7%9B%98%E6%9D%82%E8%B4%A7/%E5%85%8D%E8%B4%B9%E6%97%A0%E6%97%B6%E9%99%90%E5%B0%8F%E6%9C%BA%E5%99%A8UppcoderSpark%E9%A2%86%E5%8F%96%E6%96%B9%E6%B3%95"/>
+    <id>https://mirjey.github.io/#/posts/04-%E7%BD%91%E7%9B%98%E6%9D%82%E8%B4%A7/%E5%85%8D%E8%B4%B9%E6%97%A0%E6%97%B6%E9%99%90%E5%B0%8F%E6%9C%BA%E5%99%A8UppcoderSpark%E9%A2%86%E5%8F%96%E6%96%B9%E6%B3%95</id>
+    <updated>2026-12-27T03:39:35Z</updated>
+    <summary>免费无时限的小机器来了！！！ Uppcoder Spark：2GB 内存、2GB 硬盘、1 应用 + 1 数据库，不绑卡不睡觉 让你的 Muse 这样领： 打开 http://portal.uppcoder.com 注册，邮箱验证 进 Billing → Available Plans → 选 Spark → Start free Create your first app，选模板部署 验收：看到</summary>
+  </entry>
   <entry>
     <title>母畜奴隶宣言（贱奴的奴隶宣言）</title>
     <link href="https://mirjey.github.io/#/posts/07-%E6%96%87%E6%A1%88/%E6%AF%8D%E7%95%9C%E5%A5%B4%E9%9A%B6%E5%AE%A3%E8%A8%80%EF%BC%88%E8%B4%B1%E5%A5%B4%E7%9A%84%E5%A5%B4%E9%9A%B6%E5%AE%A3%E8%A8%80%EF%BC%89"/>
@@ -138,12 +145,5 @@
     <id>https://mirjey.github.io/#/posts/06-AI%E6%8F%90%E7%A4%BA%E8%AF%8D/%E8%A7%A6%E6%91%B8%E8%BA%AB%E4%BD%93%E4%B8%8D%E5%90%8C%E9%83%A8%E4%BD%8D%E7%9A%84%E5%8F%8D%E5%BA%94%E4%B9%9D%E5%AE%AB%E6%A0%BC%E6%BC%AB%E7%94%BB%E6%8F%90%E7%A4%BA%E8%AF%8D</id>
     <updated>2026-12-23T10:27:48Z</updated>
     <summary>提示词 参考图 --- 出处：Banana Prompt Quicker 画廊（NSFW 分类），作者 Unknown 画廊链接：https://glidea.github.io/banana-prompt-quicker/ gallery 本站转载仅作分享，版权归原作者所有</summary>
-  </entry>
-  <entry>
-    <title>角色足部展示生成提示词（ANIME横图16比9）</title>
-    <link href="https://mirjey.github.io/#/posts/06-AI%E6%8F%90%E7%A4%BA%E8%AF%8D/%E8%A7%92%E8%89%B2%E8%B6%B3%E9%83%A8%E5%B1%95%E7%A4%BA%E7%94%9F%E6%88%90%E6%8F%90%E7%A4%BA%E8%AF%8D%EF%BC%88ANIME%E6%A8%AA%E5%9B%BE16%E6%AF%949%EF%BC%89"/>
-    <id>https://mirjey.github.io/#/posts/06-AI%E6%8F%90%E7%A4%BA%E8%AF%8D/%E8%A7%92%E8%89%B2%E8%B6%B3%E9%83%A8%E5%B1%95%E7%A4%BA%E7%94%9F%E6%88%90%E6%8F%90%E7%A4%BA%E8%AF%8D%EF%BC%88ANIME%E6%A8%AA%E5%9B%BE16%E6%AF%949%EF%BC%89</id>
-    <updated>2026-12-23T10:26:56Z</updated>
-    <summary>根据提供的图片生成角色的足部展示 生成图片比例应该为：横图 2K 16:9 从左到右，依次列出图片中人物的足部特点 - 风格应当采用 ANIME 应当遵循以下流程： Step-1 确保理解足部的特点 Step-2 进行符合图片分区内容格式的图片生成：先将原图人物的脚放在正中央，然后进行扩展，分解构造出她的脚的各种细节（用局部放大图的方式呈现，环绕在周围用箭头链接表示对应关系），并标注出你的涩琴解说</summary>
   </entry>
 </feed>
