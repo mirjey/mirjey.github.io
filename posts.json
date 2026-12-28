@@ -60,6 +60,14 @@
         "children": [
           {
             "type": "article",
+            "name": "从陌生人处成女朋友的完整流程",
+            "path": "posts/02-理论教程/从陌生人处成女朋友的完整流程.md",
+            "route": "/posts/02-理论教程/从陌生人处成女朋友的完整流程",
+            "title": "从陌生人处成女朋友的完整流程",
+            "date": "2026-12-28"
+          },
+          {
+            "type": "article",
             "name": "SP整体玩法讲解",
             "path": "posts/02-理论教程/SP整体玩法讲解.md",
             "route": "/posts/02-理论教程/SP整体玩法讲解",
