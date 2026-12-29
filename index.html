@@ -26,6 +26,16 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="调教小屋">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
+<script>
+  // 主题：白天/黑夜/跟随系统，提前应用避免闪烁
+  (function () {
+    var mode = 'system';
+    try { mode = localStorage.getItem('shang-theme') || 'system'; } catch (e) {}
+    var dark = mode === 'dark' || (mode === 'system' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+    document.documentElement.dataset.themeMode = mode;
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  })();
+</script>
 <!-- 全部资源本地化：字体、Docute 的 CSS/JS 均自托管于 /assets/，不依赖任何 CDN -->
 <link rel="stylesheet" href="/assets/fonts.css">
 <link rel="stylesheet" href="/assets/docute.css">
@@ -476,6 +486,55 @@
   /* 搜索关键词高亮 */
   mark.kw-highlight { background: #F5D67B; color: inherit; padding: 0 1px; border-radius: 2px; }
   mark.kw-highlight.kw-first { background: #E8A33D; outline: 2px solid #C96442; }
+
+  /* ===== 黑夜模式 ===== */
+  html[data-theme="dark"] {
+    --color-bg-base: #1A1917 !important;
+    --color-bg-raised: #242220 !important;
+    --color-bg-overlay: #2C2A27 !important;
+    --color-bg-inverted: #ECE9E0 !important;
+    --color-bg-sidebar: #201E1C !important;
+    --color-text-primary: #ECE9E0 !important;
+    --color-text-secondary: #B0AEA5 !important;
+    --color-text-muted: #6B6860 !important;
+    --color-text-link: #D97757 !important;
+    --color-border-default: #3A3835 !important;
+    --color-border-subtle: #2E2C29 !important;
+    /* Docute 变量（cssVariables 是内联样式，靠 !important 覆盖） */
+    --page-background: #1A1917 !important;
+    --header-background: #242220 !important;
+    --header-text-color: #ECE9E0 !important;
+    --text-color: #ECE9E0 !important;
+    --link-color: #D97757 !important;
+    --sidebar-background: #201E1C !important;
+    --sidebar-link-color: #B0AEA5 !important;
+    --sidebar-link-active-color: #ECE9E0 !important;
+    --border-color: #3A3835 !important;
+    --nav-link-color: #ECE9E0 !important;
+    --inline-code-color: #E8A33D !important;
+    --table-header-background: #2C2A27 !important;
+    --table-header-color: #ECE9E0 !important;
+    color-scheme: dark;
+  }
+  html[data-theme="dark"] body { background: var(--color-bg-base); }
+  html[data-theme="dark"] .link-card { background: #2C2A27 !important; border-color: #3A3835 !important; }
+  html[data-theme="dark"] .link-card .lc-main { color: #ECE9E0 !important; }
+  html[data-theme="dark"] .link-card .lc-sub { color: #B0AEA5 !important; }
+  html[data-theme="dark"] .site-search-box input { color: var(--color-text-primary); background: transparent; }
+  html[data-theme="dark"] mark.kw-highlight { background: #8A6D1F; }
+  html[data-theme="dark"] mark.kw-highlight.kw-first { background: #B57A1E; }
+
+  /* 侧边栏主题切换 */
+  .theme-toggle { padding: 14px 20px 4px; font-family: var(--font-heading-cn); }
+  .theme-toggle-title { font-size: 12px; color: var(--color-text-muted); margin-bottom: 8px; }
+  .theme-toggle-row { display: flex; border: 1px solid var(--color-border-default); border-radius: 8px; overflow: hidden; }
+  .theme-toggle-row button {
+    flex: 1; padding: 7px 0; font-size: 13px; cursor: pointer;
+    background: var(--color-bg-overlay); color: var(--color-text-secondary);
+    border: none; border-right: 1px solid var(--color-border-default);
+  }
+  .theme-toggle-row button:last-child { border-right: none; }
+  .theme-toggle-row button.active { background: var(--color-accent-orange); color: #FAF9F5; font-weight: 600; }
   @media (max-width: 640px) {
     .article-nav { flex-direction: column; }
     .article-nav .an-empty { display: none; }
@@ -727,6 +786,42 @@
       '<div class="site-contacts-title">找到组织</div>' +
       '<a class="contact-row" href="https://t.me/chat5of5" target="_blank" rel="noopener"><img src="/icons/telegram.svg" alt="">Telegram 交流群</a>' +
       '<a class="contact-row" href="https://x.com/RiverWayfarer" target="_blank" rel="noopener"><img src="/icons/x.svg" alt="">X</a>';
+    return wrap;
+  }
+
+  /* ---------- 主题切换：白天 / 黑夜 / 跟随系统 ---------- */
+  function applyThemeMode(mode) {
+    var dark = mode === 'dark' ||
+      (mode === 'system' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+    document.documentElement.dataset.themeMode = mode;
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', dark ? '#1A1917' : '#ECE9E0');
+    Array.prototype.forEach.call(document.querySelectorAll('.theme-toggle-row button'), function (b) {
+      b.classList.toggle('active', b.dataset.mode === mode);
+    });
+  }
+  function buildThemeToggle() {
+    var wrap = document.createElement('div');
+    wrap.className = 'theme-toggle';
+    wrap.innerHTML = '<div class="theme-toggle-title">外观</div>' +
+      '<div class="theme-toggle-row">' +
+      '<button type="button" data-mode="light">☀️ 白天</button>' +
+      '<button type="button" data-mode="dark">🌙 黑夜</button>' +
+      '<button type="button" data-mode="system">跟随系统</button>' +
+      '</div>';
+    Array.prototype.forEach.call(wrap.querySelectorAll('button'), function (b) {
+      b.addEventListener('click', function () {
+        try { localStorage.setItem('shang-theme', b.dataset.mode); } catch (e) {}
+        applyThemeMode(b.dataset.mode);
+      });
+    });
+    if (window.matchMedia) {
+      matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () {
+        if (document.documentElement.dataset.themeMode === 'system') applyThemeMode('system');
+      });
+    }
+    setTimeout(function () { applyThemeMode(document.documentElement.dataset.themeMode || 'system'); }, 0);
     return wrap;
   }
 
@@ -1106,6 +1201,7 @@
           sidebar.insertBefore(searchBox, sidebar.firstChild);
           sidebar.insertBefore(tree, searchBox.nextSibling);
           sidebar.insertBefore(contacts, tree.nextSibling);
+          sidebar.insertBefore(buildThemeToggle(), contacts.nextSibling);
           syncActive();
           queueEnsure();
           clearInterval(timer);
