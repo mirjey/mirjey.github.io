@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "posts/**/*.md"
+      - "posts/**/INDEX.MD"
       - "build_index.py"
       - ".github/workflows/build-index.yml"
   workflow_dispatch:
