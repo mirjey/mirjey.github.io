@@ -548,11 +548,16 @@
       '<div class="site-search-results"></div>';
     var input = wrap.querySelector('input');
     var results = wrap.querySelector('.site-search-results');
-    loadSearchIndex();
+    // 懒加载：索引体积随文章增长，点开搜索框才拉，不搜索不下载
+    input.addEventListener('focus', function () { loadSearchIndex(); });
     input.addEventListener('input', function () {
       var q = input.value.trim().toLowerCase();
       if (!q) { results.innerHTML = ''; return; }
+      if (!searchIndex) {
+        results.innerHTML = '<div class="site-search-empty">正在加载搜索索引…</div>';
+      }
       loadSearchIndex().then(function (index) {
+        if (input.value.trim().toLowerCase() !== q) return;
         var hits = [];
         index.forEach(function (item) {
           var pos = item.text.toLowerCase().indexOf(q);
