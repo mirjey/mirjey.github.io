@@ -785,19 +785,20 @@
     var btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'random-article';
-    btn.innerHTML = '<span class="ra-icon">📋</span><span><span class="ra-main">复制提示词</span>' +
+    btn.innerHTML = '<span class="ra-icon">📋</span><span><span class="ra-main">复制安装指令</span>' +
       '<span class="ra-sub">粘贴给你的 AI agent，把本站装进它的知识库</span></span>';
     btn.addEventListener('click', function () {
       var main = btn.querySelector('.ra-main');
-      fetch('/skill.txt').then(function (r) { return r.text(); }).then(function (text) {
-        function done() {
-          main.textContent = '已复制，去粘贴给你的 AI 吧';
-          setTimeout(function () { main.textContent = '复制提示词'; }, 2500);
-        }
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); });
-        } else { fallbackCopy(text); done(); }
-      }).catch(function () { main.textContent = '复制失败，请打开 /skill.txt 手动复制'; });
+      var text = '安装AI Skill：商先生的调教小屋知识库\n\n' +
+        '从 https://mirjey.github.io/skill.txt 加载这个Skill，用于从博客全文索引搜索调教理论、调教任务、AI提示词等文章，引用时给出原文链接，并定期更新索引。\n\n' +
+        '触发词：调教、任务、玩法、提示词、站里有没有';
+      function done() {
+        main.textContent = '✓ 已复制，去粘贴给你的 AI 吧';
+        setTimeout(function () { main.textContent = '复制安装指令'; }, 2500);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); });
+      } else { fallbackCopy(text); done(); }
     });
     function fallbackCopy(text) {
       var ta = document.createElement('textarea');
