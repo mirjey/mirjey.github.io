@@ -778,6 +778,39 @@
     if (anchor) content.insertBefore(btn, anchor); else content.appendChild(btn);
   }
 
+  /* ---------- 首页：复制知识库提示词（skill.txt） ---------- */
+  function ensureSkillCopy() {
+    var slot = document.querySelector('.page-content .skill-copy-slot');
+    if (!slot || slot.querySelector('button')) return;
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'random-article';
+    btn.innerHTML = '<span class="ra-icon">📋</span><span><span class="ra-main">复制提示词</span>' +
+      '<span class="ra-sub">粘贴给你的 AI agent，把本站装进它的知识库</span></span>';
+    btn.addEventListener('click', function () {
+      var main = btn.querySelector('.ra-main');
+      fetch('/skill.txt').then(function (r) { return r.text(); }).then(function (text) {
+        function done() {
+          main.textContent = '已复制，去粘贴给你的 AI 吧';
+          setTimeout(function () { main.textContent = '复制提示词'; }, 2500);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); });
+        } else { fallbackCopy(text); done(); }
+      }).catch(function () { main.textContent = '复制失败，请打开 /skill.txt 手动复制'; });
+    });
+    function fallbackCopy(text) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      ta.remove();
+    }
+    slot.appendChild(btn);
+  }
+
   function pageNumbers(current, total) {
     if (total <= 7) {
       var all = [];
@@ -863,7 +896,7 @@
   function queueEnsure() {
     if (ensureQueued) return;
     ensureQueued = true;
-    requestAnimationFrame(function () { ensureQueued = false; ensureArticleList(); ensurePrevNext(); ensureRandomArticle(); });
+    requestAnimationFrame(function () { ensureQueued = false; ensureArticleList(); ensurePrevNext(); ensureRandomArticle(); ensureSkillCopy(); });
   }
 
   /* ---------- 正文增强：外链新窗口 + 图片懒加载 + 原图点开大图 + 代码块复制 ---------- */
