@@ -473,6 +473,9 @@
   .random-article .ra-icon { font-size: 24px; line-height: 1; }
   .random-article .ra-main { display: block; font-weight: 600; font-size: 16px; }
   .random-article .ra-sub { display: block; font-size: 13px; color: var(--color-text-secondary); margin-top: 2px; }
+  /* 搜索关键词高亮 */
+  mark.kw-highlight { background: #F5D67B; color: inherit; padding: 0 1px; border-radius: 2px; }
+  mark.kw-highlight.kw-first { background: #E8A33D; outline: 2px solid #C96442; }
   @media (max-width: 640px) {
     .article-nav { flex-direction: column; }
     .article-nav .an-empty { display: none; }
@@ -586,6 +589,10 @@
         results.scrollTop = 0;
         Array.prototype.forEach.call(results.querySelectorAll('a'), function (a) {
           a.addEventListener('click', function () {
+            // 带上 ?keyword=，文章页据此高亮并滚动到首个命中处
+            try {
+              history.replaceState(null, '', location.pathname + '?keyword=' + encodeURIComponent(q) + location.hash);
+            } catch (e) {}
             input.value = '';
             results.innerHTML = '';
           });
@@ -684,8 +691,18 @@
 
   function currentRoute() {
     var route = location.hash.replace(/^#/, '') || '/';
+    route = route.split('?')[0];
     try { route = decodeURIComponent(route); } catch (e) {}
     return route;
+  }
+
+  function currentKeyword() {
+    var kw = new URLSearchParams(location.search).get('keyword');
+    if (!kw) {
+      var m = location.hash.match(/[?&]keyword=([^&]+)/);
+      if (m) { try { kw = decodeURIComponent(m[1]); } catch (e) { kw = m[1]; } }
+    }
+    return (kw || '').trim();
   }
 
   function syncActive() {
@@ -812,6 +829,54 @@
     slot.appendChild(btn);
   }
 
+  /* ---------- 文章页：关键词高亮 + 滚动到首个命中 ---------- */
+  var highlightedFor = '';
+  function ensureKeywordHighlight() {
+    var kw = currentKeyword();
+    var content = document.querySelector('.page-content');
+    if (!kw || !content) return;
+    var key = currentRoute() + '|' + kw;
+    if (highlightedFor === key) return;
+    // 等正文渲染出内容再动手
+    if (!content.textContent || content.textContent.trim().length < 10) return;
+    var lower = kw.toLowerCase();
+    var walker = document.createTreeWalker(content, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (node) {
+        if (!node.nodeValue || node.nodeValue.toLowerCase().indexOf(lower) === -1) return NodeFilter.FILTER_REJECT;
+        var p = node.parentNode;
+        if (!p || /^(SCRIPT|STYLE|MARK|TEXTAREA|INPUT)$/.test(p.nodeName)) return NodeFilter.FILTER_REJECT;
+        if (p.closest && p.closest('.article-nav,.random-article,.skill-copy-slot,.al-head,.al-pager')) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    if (!nodes.length) return;
+    var first = null;
+    nodes.forEach(function (node) {
+      var text = node.nodeValue;
+      var frag = document.createDocumentFragment();
+      var i = 0;
+      while (true) {
+        var pos = text.toLowerCase().indexOf(lower, i);
+        if (pos === -1) { frag.appendChild(document.createTextNode(text.slice(i))); break; }
+        if (pos > i) frag.appendChild(document.createTextNode(text.slice(i, pos)));
+        var mark = document.createElement('mark');
+        mark.className = 'kw-highlight';
+        mark.textContent = text.slice(pos, pos + kw.length);
+        frag.appendChild(mark);
+        if (!first) first = mark;
+        i = pos + kw.length;
+      }
+      node.parentNode.replaceChild(frag, node);
+    });
+    highlightedFor = key;
+    if (first) {
+      first.classList.add('kw-first');
+      setTimeout(function () { first.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 60);
+    }
+  }
+
   function pageNumbers(current, total) {
     if (total <= 7) {
       var all = [];
@@ -897,7 +962,7 @@
   function queueEnsure() {
     if (ensureQueued) return;
     ensureQueued = true;
-    requestAnimationFrame(function () { ensureQueued = false; ensureArticleList(); ensurePrevNext(); ensureRandomArticle(); ensureSkillCopy(); });
+    requestAnimationFrame(function () { ensureQueued = false; ensureArticleList(); ensurePrevNext(); ensureRandomArticle(); ensureSkillCopy(); ensureKeywordHighlight(); });
   }
 
   /* ---------- 正文增强：外链新窗口 + 图片懒加载 + 原图点开大图 + 代码块复制 ---------- */
