@@ -19,6 +19,12 @@
 - <img class="tree-icon" src="/icons/article.svg" alt=""> [SM狩猎游戏：距离越近刺激越强](/posts/05-%E8%B0%83%E6%95%99%E4%BB%BB%E5%8A%A1/SM%E7%8B%A9%E7%8C%8E%E6%B8%B8%E6%88%8F%EF%BC%9A%E8%B7%9D%E7%A6%BB%E8%B6%8A%E8%BF%91%E5%88%BA%E6%BF%80%E8%B6%8A%E5%BC%BA) · 调教任务 · 2026-12-29
 - <img class="tree-icon" src="/icons/article.svg" alt=""> [线上调教道具准备指南](/posts/02-%E7%90%86%E8%AE%BA%E6%95%99%E7%A8%8B/%E7%BA%BF%E4%B8%8A%E8%B0%83%E6%95%99%E9%81%93%E5%85%B7%E5%87%86%E5%A4%87%E6%8C%87%E5%8D%97) · 理论教程 · 2026-12-29
 
+## 装进你的 AI
+
+本站提供一个 Skill，可让任何 AI Agent（如 Claude Code、Codex 等）把本站当知识库搜索文章。点下面按钮复制安装指令，粘贴给 AI 即可使用，它会自己下载全文索引、检索引用，并定期更新。
+
+<div class="skill-copy-slot"></div>
+
 ## 找到组织
 
 日常交流都在下面这两个地方，欢迎加入：
