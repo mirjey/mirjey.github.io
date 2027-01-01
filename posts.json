@@ -60,6 +60,110 @@
         "children": [
           {
             "type": "article",
+            "name": "YppahGuide2.0结语",
+            "path": "posts/02-理论教程/YppahGuide2.0结语.md",
+            "route": "/posts/02-理论教程/YppahGuide2.0结语",
+            "title": "YppahGuide2.0结语",
+            "date": "2027-01-01"
+          },
+          {
+            "type": "article",
+            "name": "YppahGuide2.0第十一章保持你的吸引力",
+            "path": "posts/02-理论教程/YppahGuide2.0第十一章保持你的吸引力.md",
+            "route": "/posts/02-理论教程/YppahGuide2.0第十一章保持你的吸引力",
+            "title": "YppahGuide2.0第十一章保持你的吸引力",
+            "date": "2027-01-01"
+          },
+          {
+            "type": "article",
+            "name": "YppahGuide2.0第十章如何维系感情",
+            "path": "posts/02-理论教程/YppahGuide2.0第十章如何维系感情.md",
+            "route": "/posts/02-理论教程/YppahGuide2.0第十章如何维系感情",
+            "title": "YppahGuide2.0第十章如何维系感情",
+            "date": "2027-01-01"
+          },
+          {
+            "type": "article",
+            "name": "YppahGuide2.0第九章第一次性爱的注意事项",
+            "path": "posts/02-理论教程/YppahGuide2.0第九章第一次性爱的注意事项.md",
+            "route": "/posts/02-理论教程/YppahGuide2.0第九章第一次性爱的注意事项",
+            "title": "YppahGuide2.0第九章第一次性爱的注意事项",
+            "date": "2027-01-01"
+          },
+          {
+            "type": "article",
+            "name": "YppahGuide2.0第八章从约会到第一次性爱",
+            "path": "posts/02-理论教程/YppahGuide2.0第八章从约会到第一次性爱.md",
+            "route": "/posts/02-理论教程/YppahGuide2.0第八章从约会到第一次性爱",
+            "title": "YppahGuide2.0第八章从约会到第一次性爱",
+            "date": "2027-01-01"
+          },
+          {
+            "type": "article",
+            "name": "YppahGuide2.0第七章后续的约会",
+            "path": "posts/02-理论教程/YppahGuide2.0第七章后续的约会.md",
+            "route": "/posts/02-理论教程/YppahGuide2.0第七章后续的约会",
+            "title": "YppahGuide2.0第七章后续的约会",
+            "date": "2027-01-01"
+          },
+          {
+            "type": "article",
+            "name": "YppahGuide2.0第六章第一次约会怎么做",
+            "path": "posts/02-理论教程/YppahGuide2.0第六章第一次约会怎么做.md",
+            "route": "/posts/02-理论教程/YppahGuide2.0第六章第一次约会怎么做",
+            "title": "YppahGuide2.0第六章第一次约会怎么做",
+            "date": "2027-01-01"
+          },
+          {
+            "type": "article",
+            "name": "YppahGuide2.0第五章打造你的吸引力，从线上聊天到线下邀约",
+            "path": "posts/02-理论教程/YppahGuide2.0第五章打造你的吸引力，从线上聊天到线下邀约.md",
+            "route": "/posts/02-理论教程/YppahGuide2.0第五章打造你的吸引力，从线上聊天到线下邀约",
+            "title": "YppahGuide2.0第五章打造你的吸引力，从线上聊天到线下邀约",
+            "date": "2027-01-01"
+          },
+          {
+            "type": "article",
+            "name": "YppahGuide2.0第四章线上社交面孔打造",
+            "path": "posts/02-理论教程/YppahGuide2.0第四章线上社交面孔打造.md",
+            "route": "/posts/02-理论教程/YppahGuide2.0第四章线上社交面孔打造",
+            "title": "YppahGuide2.0第四章线上社交面孔打造",
+            "date": "2027-01-01"
+          },
+          {
+            "type": "article",
+            "name": "YppahGuide2.0第三章外部吸引力打造",
+            "path": "posts/02-理论教程/YppahGuide2.0第三章外部吸引力打造.md",
+            "route": "/posts/02-理论教程/YppahGuide2.0第三章外部吸引力打造",
+            "title": "YppahGuide2.0第三章外部吸引力打造",
+            "date": "2027-01-01"
+          },
+          {
+            "type": "article",
+            "name": "YppahGuide2.0第二章内核建设与心态转化",
+            "path": "posts/02-理论教程/YppahGuide2.0第二章内核建设与心态转化.md",
+            "route": "/posts/02-理论教程/YppahGuide2.0第二章内核建设与心态转化",
+            "title": "YppahGuide2.0第二章内核建设与心态转化",
+            "date": "2027-01-01"
+          },
+          {
+            "type": "article",
+            "name": "YppahGuide2.0第一章自我审视",
+            "path": "posts/02-理论教程/YppahGuide2.0第一章自我审视.md",
+            "route": "/posts/02-理论教程/YppahGuide2.0第一章自我审视",
+            "title": "YppahGuide2.0第一章自我审视",
+            "date": "2027-01-01"
+          },
+          {
+            "type": "article",
+            "name": "YppahGuide2.0前言",
+            "path": "posts/02-理论教程/YppahGuide2.0前言.md",
+            "route": "/posts/02-理论教程/YppahGuide2.0前言",
+            "title": "YppahGuide2.0前言",
+            "date": "2027-01-01"
+          },
+          {
+            "type": "article",
             "name": "男大学生变帅参考夜场男模的生活习惯",
             "path": "posts/02-理论教程/男大学生变帅参考夜场男模的生活习惯.md",
             "route": "/posts/02-理论教程/男大学生变帅参考夜场男模的生活习惯",
