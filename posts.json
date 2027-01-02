@@ -68,6 +68,14 @@
         "children": [
           {
             "type": "article",
+            "name": "BDSM基本用语含义与女M自评表",
+            "path": "posts/02-理论教程/BDSM基本用语含义与女M自评表.md",
+            "route": "/posts/02-理论教程/BDSM基本用语含义与女M自评表",
+            "title": "BDSM基本用语含义与女M自评表",
+            "date": "2027-01-02"
+          },
+          {
+            "type": "article",
             "name": "男追女的四步节奏从未失手",
             "path": "posts/02-理论教程/男追女的四步节奏从未失手.md",
             "route": "/posts/02-理论教程/男追女的四步节奏从未失手",
